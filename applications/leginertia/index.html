@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leg Angular Inertia Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Title spanning two columns -->
+    <h2 class="title">Angular Inertia of the Leg During Running</h2>
+
+    <div class="img-container">
+        <!-- Full leg image -->
+        <img src="aubree.jpg" alt="Full Leg" id="fullLeg">
+        
+        <!-- Lower leg image, which will rotate -->
+        <img src="aubreeleg.png" alt="Lower Leg" id="lowerLeg">
+    
+        <!-- Knee Angle Slider and its value -->
+        <div class="slider-container">
+            Knee Angle: <span id="kneeAngleValue">90</span> degrees <br>
+            <input type="range" id="kneeAngle" min="30" max="180" value="90">
+        </div>
+    </div>
+    
+    
+
+    <!-- Labels and text boxes on the right (second row) -->
+    <div class="right-content">
+        <div class="input-group">
+            <label for="hipToThighCoM">Hip to Thigh CoM (m):</label>
+            <input type="text" id="hipToThighCoM" value="0.19485">
+        </div>
+        
+        <div class="input-group">
+            <label for="hipToShankCoM">Hip to Shank CoM (m):</label>
+            <input type="text" id="hipToShankCoM" value="0.65351">
+        </div>
+        
+        <div class="input-group">
+            <label for="hipToFootCoM">Hip to Foot CoM (m):</label>
+            <input type="text" id="hipToFootCoM" value="1.075">
+        </div>
+        
+        <div class="input-group">
+            <label for="thighMass">Thigh Mass (kg):</label>
+            <input type="text" id="thighMass" value="9.6">
+        </div>
+        
+        <div class="input-group">
+            <label for="shankMass">Shank Mass (kg):</label>
+            <input type="text" id="shankMass" value="2.9">
+        </div>
+        
+        <div class="input-group">
+            <label for="ankleMass">Ankle Mass (kg):</label>
+            <input type="text" id="ankleMass" value="0.9">
+        </div>
+        
+        <div class="input-group">
+            <label for="angularInertia">Angular Inertia (kg.m^2):</label>
+            <input type="text" id="angularInertia" readonly>
+        </div>
+    </div>
+</div>
+
+<!-- Link to the JavaScript file -->
+<script src="scripts.js"></script>
+
+</body>
+</html>

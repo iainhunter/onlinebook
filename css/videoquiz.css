@@ -1,0 +1,79 @@
+h1 { margin: 25px 0; font: 32px; font-family: 'Roboto', sans-serif; text-transform: uppercase; letter-spacing: 3px; }
+#quiz input { vertical-align: middle; }
+#quiz ol { margin: 0 0 0px 0px; }
+#quiz ol li { margin: 0 0 0 0; }
+#quiz ol li div { padding: 4px 0; }
+#quiz h3 { font-size: 16px; margin: 0 0 1px 0; color: #666; }
+#results { font: 44px Georgia, Serif; }
+
+body {
+	background-color: #D8F2F0;
+	font-family: 'Roboto', sans-serif;
+}
+
+textarea {
+	width: 400px;
+	height: 120px;
+	border: 3px solid #cccccc;
+	padding: 5px;
+	font-family: 'Roboto', sans-serif;
+}
+
+button {
+	display: inline-block;
+	background-color: #0F2D40;
+	color: #D8F2F0;
+	border: 0px;
+	cursor: default;
+	font-size: 14px;
+	text-align: center;
+	height: auto;
+	line-height: 24px;
+	min-width: 90px;
+	max-width: 145px;
+	padding: 4px;
+	text-decoration: none;
+	font-family: 'Roboto', sans-serif;
+}
+
+button:hover {
+    box-shadow:  3px 6px 6px 0 rgba(0,0,0,0.24), 6px 12px 12px 0 rgba(0,0,0,0.19);
+}
+
+#submitbutton {
+	display: inline-block;
+	background-color: #194759;
+	color: #ffffff;
+	border: 0px;
+	cursor: default;
+	font-size: 14px;
+	text-align: center;
+	height: auto;
+	line-height: 24px;
+	min-width: 120px;
+	max-width: 145px;
+	padding: 4px;
+	text-decoration: none;
+	font-family: 'Roboto', sans-serif;
+}
+
+#submitbutton:hover {
+    box-shadow:  3px 6px 6px 0 rgba(0,0,0,0.24), 6px 12px 12px 0 rgba(0,0,0,0.19);
+}
+
+table {
+	border-collapse: collapse;
+	border: 5;
+}
+
+td, th {
+	color: #333333;
+	padding: 8px;
+	text-align: center;
+}
+th{
+	color: #eeeeee;
+	background: #1D1D1D;
+}
+tr:nth-child(even){background-color: #f2f2f2;}
+tr:nth-child(odd){background-color: #E2E2E2;}

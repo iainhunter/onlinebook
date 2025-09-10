@@ -1,0 +1,77 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+#image-gallery {
+    padding: 6px;
+}
+
+.thumbnail {
+    display: inline-block;
+    vertical-align: top; /* Aligns the thumbnails to the top */
+    background: #ffffff;
+    padding: 10px;
+    margin: 10px;
+    width: 160px; /* Set a fixed width */
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px 0px #0000000d;
+    cursor: pointer;
+    transition: transform .2s ease-in-out;
+    overflow: hidden;
+    text-align: left;
+    font-size: small;
+    white-space: normal; /* Allow text to wrap */
+}
+
+
+.thumbnail:hover {
+    transform: scale(1.05);
+}
+
+.thumbnail img {
+    max-width: 140px;
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.thumbnail.selected {
+    border: 2px solid #007bff;
+    box-shadow: 0px 0px 4px 0px #007bff7a;
+}
+
+
+#selected-images {
+    margin: 10px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px; /* Modern way to add space between flex items */
+}
+
+#selected-images img {
+    max-width: 580px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px 0px #0000001a;
+}
+
+button {
+    display: block;
+    background-color: #007bff;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color .3s ease-in-out;
+}
+
+button:hover {
+    background-color: #0056b3;
+}

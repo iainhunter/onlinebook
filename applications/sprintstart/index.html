@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMG and Joint Angle Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/1.0.2/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+    <div class="content">
+        <div class="charts-row">
+            <!-- Chart containers -->
+            <div class="chart-container">
+                <canvas id="leftAnkleChart"></canvas>
+                <canvas id="leftAnkleOverlay" class="overlay-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="rightAnkleChart"></canvas>
+                <canvas id="rightAnkleOverlay" class="overlay-canvas"></canvas>
+            </div>
+        </div>
+
+        <div class="video-controls">
+            <button id="btnGun">Gun</button>
+            <button id="btnBackFootLeaving">Back Foot Leaving</button>
+            <button id="btnFrontFootLeaving">Front Foot Leaving</button>
+        </div>
+        
+        <div class="video-row">
+            <video id="motionVideo" width="100%" controls>
+                <source src="start.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

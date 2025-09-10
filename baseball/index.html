@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Baseball Swing</title>
+    <link rel="stylesheet" href="style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+	<div class="grid-container">
+		<div class="imagepanel">
+			<div id="image-container">
+				<img src="" alt="Current Image" id="current-image">
+			</div>
+		</div>
+		<div class="div1">
+			<div class="controls">
+				<div class="control-group">
+					<button onclick="clearEndCoordinates()">Digitize Bat End</button><br>
+					<textarea id="coordinates-end" readonly></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="div2">
+            <div class="control-group">
+				<button onclick="clearGripCoordinates()">Digitize Grip</button><br>
+                <textarea id="coordinates-grip" readonly></textarea>
+            </div>
+		</div>
+		<div class="div3">
+			<div class="angles-group">
+				<label for="angles">Angles</label>
+				<textarea id="angles" readonly></textarea>
+        	</div>
+        </div>
+		<div class="div4">
+			<div class="angles-group">
+				<label for="angles">Angular Velocity</label>
+				<textarea id="angvel" readonly></textarea>
+				<button onclick="copyToClipboard()">Create Plot</button>
+        	</div>
+        </div>
+		<div class="div5">
+  <canvas id="chart"></canvas>
+</div>
+
+	</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

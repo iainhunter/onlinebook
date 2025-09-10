@@ -1,0 +1,124 @@
+
+{
+
+	"expanded:images/Slide5.JPG":"nil",
+	"expanded:images/red%20arrow.png":"nil",
+	"expanded:images/arrow.png":"nil",
+	"expanded:images/stepbackwards.jpg":"nil",
+	"expanded:images/impulse.jpg":"nil",
+	"expanded:images/blue%20arrow.png":"nil",
+	"expanded:images/golfhit0.jpg":"nil",
+	"expanded:images/negvelzeroacc.jpg":"nil",
+	"expanded:images/longjumpforces.jpg":"nil",
+	"CompZoomFactor":"100",
+	"expanded:images/Slide6.JPG":"nil",
+	"mediagroup_images/longjump.mp4":"longjump",
+	"nextElementColorIndex":"9",
+	"stage-Default Timeline_playhead_ms":"0",
+	"expanded:images/coco.png":"nil",
+	"HTMLFileName":"triplejump.html",
+	"expanded:images/stepbackwardsblack.jpg":"nil",
+	"ModelData":"{\
+\"stage\": {\
+   \"timelines\": {\
+      \"Default Timeline\": {\
+      }\
+   }},\
+\"Preloader\": {\
+   \"timelines\": {\
+\
+   }},\
+\"Down-level\": {\
+   \"timelines\": {\
+\
+   }}\
+}",
+	"expanded:images/tennis-ball-uses1297317214.jpg":"nil",
+	"expanded:images/mini.gif":"nil",
+	"expanded:images/play.jpg":"nil",
+	"expanded:images/golfhit2.jpg":"nil",
+	"expanded:images/stepforwardsblack.jpg":"nil",
+	"expanded:images/board.png":"nil",
+	"expanded:images/triplejump.webmhd.webm":"false",
+	"expanded:images/hand.png":"nil",
+	"usedBOM":"false",
+	"expanded:images/Slide2.JPG":"nil",
+	"expanded:images/Slide3.JPG":"nil",
+	"expanded:images/negvelnegacc.jpg":"nil",
+	"expanded:images/playblack.jpg":"nil",
+	"pref__general__FilterNonAnimatedElements":"false",
+	"mediagroup_images/longjump.oggtheora.ogv":"longjump.oggtheora",
+	"expanded:images/golfhit32.jpg":"nil",
+	"mediagroup_images/triplejump.webmhd.webm":"triplejump.webmhd",
+	"expanded:images/golfhit3.jpg":"nil",
+	"StageZoomFactor":"100",
+	"pixelsPerMs":"0.2",
+	"expanded:images/coconut%20tree%20falling.jpg":"nil",
+	"expanded:images/fulcrum.png":"nil",
+	"mediagroup_images/longjump.webmhd.webm":"longjump.webmhd",
+	"expanded:images/golfhit22.jpg":"nil",
+	"expanded:images/mini.jpg":"nil",
+	"expanded:images/golfhit12.jpg":"nil",
+	"mediagroup_images/triplejump.oggtheora.ogv":"triplejump.oggtheora",
+	"expanded:images/pause.jpg":"nil",
+	"expanded:images/negvelposacc.jpg":"nil",
+	"expanded:images/pauseblack.jpg":"nil",
+	"expanded:images/posvelnegacc.jpg":"nil",
+	"expanded:images/posvelzeroacc.jpg":"nil",
+	"expanded:images/triplejumpgraphs.jpg":"nil",
+	"expanded:images/board2.png":"nil",
+	"mediagroup_images/triplejump.mp4":"triplejump",
+	"expanded:images/golfhit1.jpg":"nil",
+	"expanded:images/triplejump.mp4":"false",
+	"symbol_stage":{
+		"element_${Text}":{
+			"timelineColor2":"0x168c84",
+			"timelineColor3":"0x2a605c",
+			"timelineColor":"0x00a096"},
+		"dummyStageParentWidth":"885px",
+		"dummyStageParentHeight":"629px",
+		"element_${triplejumpwebmhd}":{
+			"timelineColor2":"0x1095d2",
+			"timelineColor3":"0x29647e",
+			"timelineColor":"0x00a9fa"},
+		"element_${triplejumpgraphs}":{
+			"timelineColor2":"0x81aa62",
+			"timelineColor3":"0x5b6c4d",
+			"animationEnabled":"false",
+			"timelineColor":"0x91c767"},
+		"defaultStageParentHeight":"629px",
+		"element_${triplejumpoggtheora}":{
+			"timelineColor2":"0x326a96",
+			"timelineColor3":"0x385063",
+			"timelineColor":"0x2f73ad"},
+		"element_${Stage}":{
+			"timelineColor2":"0xcbbd71",
+			"timelineColor3":"0x7b7652",
+			"timelineColor":"0xeedf79"},
+		"defaultStageParentWidth":"885px",
+		"element_${triplejump}":{
+			"timelineColor2":"0x1aa38f",
+			"timelineColor3":"0x2a6a61",
+			"timelineColor":"0x00bda4",
+			"timelineTreeOpened":"true",
+			"animationEnabled":"false"},
+		"element_${triplejump2}":{
+			"timelineColor2":"0x107faa",
+			"timelineColor3":"0x295a6d",
+			"timelineColor":"0x008dc8"},
+		"element_${triplejumpgraphs2}":{
+			"timelineColor2":"0x4fa275",
+			"timelineColor3":"0x456a55",
+			"timelineColor":"0x50bd82"}},
+	"expanded:images/posvelposacc.jpg":"nil",
+	"expanded:images/triplejump.oggtheora.ogv":"false",
+	"viewStartY":"0",
+	"expanded:images/longjump.mp4":"false",
+	"expanded:images/coconut.jpg":"nil",
+	"expanded:images/golfhit02.jpg":"nil",
+	"expanded:images/roundtrack.jpg":"nil",
+	"expanded:images/stepforwards.jpg":"nil",
+	"expanded:images/longjump.webmhd.webm":"false",
+	"expanded:images/Slide4.JPG":"nil",
+	"expanded:images/Slide1.JPG":"nil",
+	"expanded:images/longjump.oggtheora.ogv":"false"}

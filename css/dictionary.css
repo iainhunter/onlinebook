@@ -1,0 +1,29 @@
+/* 
+    Document   : dictionary
+    Created on : Mar 25, 2011, 1:58:45 PM
+    Author     : Chase Johnson
+    Description:
+        Styles for dictionary functionality
+*/
+
+
+.definition_box {
+    display: none;
+    position: absolute;
+    padding: 5px 15px;
+    max-width: 300px;
+    background-color: GhostWhite;
+    border: thin solid black;
+    text-align: left;
+    font-size: 12px;
+}
+
+.definition_box_close {
+    position: relative;
+    left: 10px;
+    float: right;
+    width: 17px;
+    height: 17px;
+    background-image: url('../close_button.gif');
+    cursor: pointer;
+}

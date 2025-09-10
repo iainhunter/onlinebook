@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Process Problems</title>
+
+	<meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../css/style.php" rel="stylesheet" type="text/css" />
+	<link href="../css/pp.css" rel="stylesheet" type="text/css" />
+	<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+
+	<script src="js/movediv.js"></script>
+	<script src="js/w3.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-109277761-1"></script>
+	
+	<style>
+			.grid-container  {
+			grid-template-areas: 'header' 
+			'left'  
+			'footer';
+		}
+		h3 { margin-top: 70px; }
+			
+
+	</style>
+	
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-109277761-1');
+</script>
+</head>
+
+<body>
+<div class="grid-container">
+	<div class="header">
+		<img align="left" src="../images/wcmarathon.png" width="139" height="140" alt="" /><div class="HeaderTitle">Physics of Human Movement <div style="font-size: 15px" id="txtCourse"></div></div>
+		<p>Process Problems</p>
+		<div id="menubar"></div><font size="-4"><p>&nbsp;</p></font>
+    </div>
+	
+	<div class="left">
+		
+		<div id="container">
+			<!--  Problem  -->
+			<div class="problem">
+				<h4>Problem</h4>
+				<p>David is trying to slide a <span onclick="moveToValues(this.id, 'Weight: 100lb<br>Weight: 445N<br>Mass: 45.45kg<br>')" id="valWeight">100lb</span><b>100lb</b> box across a room. How much horizontal <span id="valFriction" onClick="moveToValues(this.id, 'Need to find: Friction<br>')">force</span> <b>force</b> will be needed to start sliding this box if the coeficient of static friction bewteen the box and the ground is <span onclick="moveToValues(this.id, 'Coef of static friction: 0.27<br>')" id="valCoef">0.27</span><b>0.27</b>?</p>
+			</div>
+			
+			<!--  Known Values  -->
+			<div class="knownvalues"><h4>Known Values</h4>
+				<span id="known"></span>
+			</div>
+						
+			<!--  Equations  -->
+			<div class="equations"><h4>Useful Equations</h4>
+				<span id="equationlist"></span>
+			</div>
+			
+			<!--  Results  -->
+			<div class="results"><h4>Results</h4>
+				<span id="resultlist"></span>
+			</div>
+		</div>
+	</div>
+
+	<div class="footer">
+		<hr>
+		<p>Copyright &copy; <script>document.write( new Date().getFullYear() );</script> &middot; All Rights Reserved &middot; <a href="http://18.220.164.19/">BYU Biomechanics</a>
+		</p>
+    </div>
+</div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="js/jquery-1.11.3.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script>w3.includeHTML();</script>
+	
+	<script type="text/javascript">
+
+
+    
+	
+</script>
+	
+    <script>
+ $.ajax({
+		type: "GET",
+		url: "http://18.220.164.19/onlinebook/php/getcourse.php",
+		success: function(data){
+			document.getElementById('txtCourse').innerHTML = data;
+			return;
+		}
+	});
+</script>
+            <script>
+            var accounttype = "";
+            $.ajax({
+                type: "GET",
+                url: "http://18.220.164.19/onlinebook/php/getaccounttype.php",
+                success: function(data){
+                    accounttype = data;
+                    if (accounttype=="Teacher") {
+                        document.getElementById('menubar').innerHTML = "<div w3-include-html='../navbarteacher.html?v=1.1'></div>";
+                        w3.includeHTML();
+                    }
+                    else if (accounttype=="TA")
+					{
+						document.getElementById('menubar').innerHTML = "<div w3-include-html='../navbarta.html?v=1.1'></div>";
+                        w3.includeHTML();
+					}
+					else
+                    {
+                        document.getElementById('menubar').innerHTML = "<div w3-include-html='../navbarcss.html?v=1.1'></div>";
+                        w3.includeHTML();
+                    }
+                    return;
+                }
+            });
+            
+            </script>
+</body>
+
+</html>

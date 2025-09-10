@@ -1,0 +1,177 @@
+body {
+  font-family: Roboto, sans-serif;
+  margin: 7px;
+  background-color: #1d4289;
+  color: #E0E0E0;
+}
+
+.instruction-box {
+  background-color: #E2E2E2;
+  color: #141414;
+  border-radius: 4px;
+  padding: 20px;
+  margin: 0;
+  max-width: 1110px;
+  text-align: left;
+  margin-left: 7px;
+  margin-right: auto;
+  margin-top: 0px;
+  margin-bottom: 7px;
+}
+
+.instruction-box h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+.instruction-box p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 290px 290px 290px 100px; /* This will create 4 columns each occupying equal space. */
+    grid-template-rows: auto auto; /* This will let the row height adjust based on its content. */
+    grid-gap: 10px; /* This is the space between grid items. */
+    max-width: 1380px;
+	padding-left: 7px;
+}
+
+.imagepanel {
+    grid-column: 1 / span 3; /* This will make the panel occupy the first column. */
+    grid-row: 1 / span 2; /* This will place them across both rows. */
+}
+
+#trajectory-panel {
+    grid-column: 1 / span 3; /* This will make the panel occupy the second column. */
+    grid-row: 3 / span 2; /* This will place them across both rows. */
+}
+
+.div1 {
+    grid-column: 4 / span 1; /* This will make div1 occupy the third column. */
+    grid-row: 1 / span 2; /* This will place them across both rows. */
+	vertical-align: top;
+}
+
+#current-image, #trajectory-image {
+    cursor: crosshair;
+    max-width: 100%;
+    height: auto;
+}
+
+.div5 {
+    grid-column: 1 / span 5; /* This will make div5 span all four columns. */
+    grid-row: 5; /* This will place it in the second row. */
+	
+}
+
+/* CSS Media query for screens less than 768px wide */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr; /* stack all items in a single column */
+    }
+    
+    .imagepanel, .trajectorypanel, .controlspanel {
+        grid-column: 1 / span 1; /* all items span the full width of the grid */
+    }
+    
+    /* specify the order of the elements if you want them to appear in a specific order */
+    .imagepanel { grid-row: 1; }
+    .trajectorypanel { grid-row: 2; }
+    .controlspanel { grid-row: 3; }
+}
+
+
+#image-container, #trajectory-container {
+  position: relative;
+  border: 0;
+  height: 500px;
+}
+
+#image-container img, #trajectory-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-height: 100%;
+}
+
+.controls,
+.control-group,
+.output-group {
+  padding-bottom: 10px;
+}
+
+
+label {
+  padding: 8px;
+  font-size: 14px;
+  background-color: #E2E2E2;
+  color: #141414;
+  border: none;
+  width: 106px;
+  text-align: center;
+  vertical-align: center;
+  display: inline-block;
+  margin-bottom: 0px;
+  border-radius: 6px;
+  height: 36px;
+}
+
+label:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+textarea {
+  resize: none;
+  font-size: 14px;
+  font-family: Roboto, sans-serif;
+  padding: 6px;
+  background-color: #E2E2E2;
+  border: none;
+  overflow-y: scroll;
+  resize: none;
+}
+
+#coordinates-end,
+#kinetic-energy,
+#gravitational-energy,
+#total-energy {
+  width: 110px;
+  height: 400px;
+  resize: none;
+  font-size: 14px;
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+
+#takeoffAngle {
+  width: 110px;
+  height: 40px;
+  resize: none;
+  font-size: 28px;
+  margin-top: 7px;
+}
+
+.control-group, .energy-group {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.energy-group {
+  justify-content: space-between;
+}
+
+.energy-group textarea {
+  flex-grow: 1; /* this will make textarea grow to take available vertical space */
+  width: 30%; /* adjust as needed */
+}
+
+.control-group textarea {
+  height: 100%; /* make the coordinate textarea also fill available vertical space */
+}
+

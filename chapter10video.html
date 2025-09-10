@@ -1,0 +1,426 @@
+
+   <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://www.w3schools.com/lib/w3.js"></script>
+    <link rel="stylesheet" href="css/notesstyle.css">
+	    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<style>
+    
+body {
+  font-family: "Lato", sans-serif;
+  transition: background-color .5s;
+}
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+#main {
+  transition: margin-left .5s;
+  padding: 16px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+</style>
+</head>
+<body>
+
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+<div w3-include-html="navvideo.html"></div>
+</div>
+
+<div id="main">
+
+  <span style="cursor:pointer" onclick="openNav()"><h1>&#9776; Chapter 10: Fluid Mechanicss</h1></span>
+</div>
+
+<script>
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+  document.body.style.backgroundColor = "white";
+}
+
+   function toggle(myDiv) {
+  var x = document.getElementById(myDiv);
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
+}
+</script>    
+    <!-- Start content here . -->
+
+        
+<span class="TXTHeadline">Objectives:</span>
+        
+<hr />
+<ul>
+  <li>Define:
+    <ul>
+        <li>Relative and absolute motion </li>
+        <li>Buoyancy </li>
+        <li>Pressure </li>
+        <li>Fluid </li>
+        <li>Drag force </li>
+        <li>Lift force </li>
+    </ul>
+    </li>
+    <li>Explain how a fluid exerts forces on an object moving through it </li>
+    <li>Identify the components of fluid forces </li>
+    <li>Distinguish between surface drag and form drag </li>
+    <li>Describe Bernoulli's Principle </li>
+    <li>Describe the Magnus effect </li>
+    <li>Identify the various factors that determine the effect fluid forces have on an object </li>
+</ul>
+<hr />
+<p> <a href="images/calvinbird.gif" class="LNKCrosslink">Can humans fly?</a><br />
+	Photo by Jonathan Francis on Unsplash
+<br />
+<strong>Fluid:</strong> A liquid or gas<br />
+<br />
+<strong><a href="http://biology.kenyon.edu/courses/biol261/ExamsEtc/Exam012006_files/image001.jpg" class="LNKCrosslink">Buoyant force</a>:</strong> Upward force acting on an object in a fluid that is equal to the weight of the fluid displaced by the object<br />
+<br />
+Dunking a ball in the water: What determines a <a href="javascript:toggle('divBuoyant');" class="LNKCrosslink">buoyant force</a>?</p>
+<div style="display: none;" id="divBuoyant">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><img alt="" src="images/depth.gif" style="width: 409px; height: 403px;" /> </td>
+                        <td> <img alt="" src="images/buoyant.gif" style="width: 382px; height: 336px;" /> </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br />
+            Buoyant force is equal to the weight of the fluid displaced.<br />
+            Density of an object will determine whether an object will float or not.<br />
+            <strong>ρ = m/V</strong><br />
+            ρ = density<br />
+            m = mass<br />
+            V = volume<br />
+            <br />
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p><br />
+  What <a href="https://www.youtube.com/watch?v=wJCAu95_awA?autoplay=1&loop=1&cc_load_policy=1rel=0&amp;controls=0&amp;showinfo=0&playlist=Yo19ZhO7CAc" class="LNKCrosslink">affects motion</a> through a fluid?</p>
+<p><br />
+  Surface - Shape - Size - Velocity - Density <br />
+  <br />
+  <img alt="" src="images/fluidforce.gif" style="width: 452px; height: 274px;" /><br />
+  <br />
+  <strong>Drag Force:</strong> The component of dynamic fluid force that acts in opposition to the relative motion of the object with respect to the fluid.<br />
+  <strong>Surface Drag:</strong> Drag force acting on an object within a fluid and caused by friction between the fluid and the surface of the object.<br />
+  <strong>Form Drag:</strong> Drag force acting on an object within a fluid and caused by the impact forces of the fluid molecules with the object.<br />
+  <br />
+  <strong><a href="javascript:toggle('divDrag');" class="LNKCrosslink">Drag Force:</a></strong> F<sub>D</sub> = &frac12;C<sub>D</sub>ρAv<sup>2</sup><br />
+</p>
+<div style="display: none;" id="divDrag">
+  <table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <img alt="" src="images/dragrunning.jpg" /> <img alt="" src="images/streamline.gif" /> </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<br />
+<a href="javascript:toggle('divBeamon');" class="LNKCrosslink">Bob Beamon's</a> Long Jump Record (Relative and absolute motion)<br />
+How was each factor from the drag force equation modified in Bob Beamon's jump?<br />
+<div style="display: none;" id="divBeamon">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <p>Bob Beamon in Flight:<br />
+            Mexico City Olympics 1968<br />
+            World Record 8.90 meters<br />
+            <br />
+            <img alt="" src="images/beajump.jpg" /></p>
+            <p><a href="http://www.youtube.com/watch?v=DEt_Xgg8dzc">Bob Beamon</a></p>
+            <p><a href="http://www.youtube.com/watch?v=sBQdA5CbSFM">Lee Evans and Larry James</a></p>
+            <p>Selected Track &amp; Field Results from the 1968 Olympic Games</p>
+            <img alt="" src="images/1968%20olympics.gif" style="width: 533px; height: 470px;" /><br />
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<br />
+Drag Forces in Sport<br />
+<a href="javascript:toggle('divSpeedSki');" class="LNKCrosslink">Speed Skiing</a>,
+<div style="display: none;" id="divSpeedSki">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <center>
+            <embed src="http://www.planetski.eu/images/site/speed_suit_400.jpg"></embed>
+            <embed src="http://sunpeaksnews.com/wp-content/uploads/2011/02/Velocity.jpg"></embed>            
+            </center> </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<a href="javascript:toggle('divCycling');" class="LNKCrosslink">Cycling</a>,
+<div style="display: none;" id="divCycling">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+      <tr valign="top">
+          <td>
+            <p> <img align="left" alt="" src="images/bikes.jpg" /></td>
+            <td><img src="images/cyclingenergy.jpg" width="465" height="36"  alt=""/><ul>
+            <li>Drafting behind one rider = 27% reduction in VO<sub>2</sub></li>
+            <li>Drafting behind two in front, 3 in next row = 39% reduction in VO<sub>2</sub></li>
+            <li>Drafting behind vehicle = 62% reduction in VO<sub>2</sub></li>
+            </ul>
+            From Lukes RA et al. (2005) <a class="LNKCrosslink" href="http://link.springer.com/article/10.1007/BF02844004">The understanding and development of cycling aerodynamics</a>, Sports Engineering, 8, 59-74.<br><br />
+            Greg Lemond vs (<a class="LNKCrosslink" href="http://www.youtube.com/watch?v=AyvwtOQYQ-E">video</a>)<br />
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<a href="javascript:toggle('divTrackDrag');" class="LNKCrosslink">Running</a>
+<div style="display: none;" id="divTrackDrag">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <center> <img alt="" src="images/greene.jpg" style="width: 512px; height: 351px;" />
+            <p> Sprint Races: Speed ~ 10 -12 m/s </p>
+            <p> <br />
+            <a class="LNKCrosslink" href="http://www.letsrun.com/2011/email-0929.php">Marathon Pacing</a>
+            </p>
+            </center> </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<br />
+Should grown men shave their <a class="LNKCrosslink" href="Leg%20Hair%20Data.pdf">legs</a>?
+<p> Calculating drag in <a href="javascript:toggle('divSpeedSkiDrag');" class="LNKCrosslink">speed skiing</a></p>
+<div style="display: none;" id="divSpeedSkiDrag">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <img alt="" style="float: right;" src="images/speedskituck.jpg" /><strong>Drag Force on a Speed Skier:</strong><br />
+            <br />
+            Drag Coefficient ~ 0.7<br />
+            <br />
+            Frontal Area ~ 0.5 m<sup>2</sup><br />
+            <br />
+            Density ~ 1 kg/m<sup>3</sup><br />
+            <br />
+            Speed ~ 50 m/s&nbsp;
+            <p> F<sub>D</sub> = 438 N </p>
+            <p> </p>
+            <p> <strong>What keeps skiers <br />
+            from going faster ?</strong> </p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<br />
+<strong><a href="javascript:toggle('divTerminal');" class="LNKCrosslink">Terminal velocity:</a></strong> The ultimate speed that can be attained when falling under the influence of gravity (<a href="images/elevation%20skydive.gif" class="LNKCrosslink">skydiving</a>)
+<div style="display: none;" id="divTerminal">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <center> <strong>Terminal Velocity balances<br />
+            Gravity vs Drag Force:</strong>
+            <p> <img alt="" width="479" height="389" src="images/terminal.gif" /> </p>
+            <p> F<sub>gravity</sub> = F<sub>drag</sub> </p>
+            <p>-m g sin &theta; = (0.5) C<sub>D</sub> A &rho; V<sup>2</sup> </p>
+            <p> <img alt="" width="348" height="149" src="images/terminalvelocity.gif" /> </p>
+            <p> <a class="LNKCrosslink" href="javascript:toggle('divTerminalVelocity');">How fast is terminal velocity ?</a> </p>
+            </center>
+            <div style="display: none;" id="divTerminalVelocity">
+            <table width="100%" cellpadding="5" border="1">
+                <tbody>
+                    <tr>
+                        <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Terminal Velocity of Speed Skier:</strong><br />
+                                    <p><img alt="" style="width: 348px; height: 149px;" src="images/terminalvelocity.gif" /> </p>
+                                    <p>Drag Coefficient ~ 0.7<br />
+                                    <br />
+                                    Frontal Area ~ 0.5 m<sup>2</sup><br />
+                                    <br />
+                                    Density ~ 1 kg/m<sup>3</sup><br />
+                                    <br />
+                                    Slope ~ 45 degrees </p>
+                                    <p> Mass ~ 70 kg </p>
+                                    <p><strong>V = 52.6 m/s if g = -9.8 m/s<sup>2</sup></strong> </p>
+                                    <p> </p>
+                                    </td>
+                                    <td> <img alt="" src="images/speedskituck.jpg" /> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p> <strong>What happens with larger mass ?</strong> </p>
+                        Current <a class="LNKCrosslink" href="https://www.youtube.com/watch?v=tw5doHjd0Ug">world record</a>: Simone Origone 156mph
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p>
+	<a href="edge/terminalvel/" class="LNKCrosslink">Skier simulation</a>
+	</p>
+<br />
+<strong>Lift Force</strong><br />
+<a class="LNKCrosslink" href="http://mitchellscience.com/bernoulli_principle_animation">Bernoulli's Principle</a>: Faster-moving fluids exert less pressure laterally that do slower-moving fluids.
+<p> F<sub>L</sub> = &frac12;C<sub>L</sub> A ρ v<sup>2</sup><br />
+<br />
+<img alt="" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Karman_trefftz.gif" style="width: 516px; height: 212px;" /><br />
+<br />
+<strong>Magnus Force</strong> (Tennis Ball Backspin)<br />
+<br />
+<iframe src="edge/magnus.html" width="450" height="300" scrolling="no" frameborder="0"></iframe>
+<p><br />
+  <a class="LNKCrosslink" href="http://large.stanford.edu/courses/2007/ph210/pelc1/">Curveball</a></p>
+<p> Fluid forces in <a href="images/swimforcevectors.gif" class="LNKCrosslink">swimming</a><br />
+<a href="javascript:toggleSwimsuit();" class="LNKCrosslink">Swimsuit</a> effect on performance</p>
+<div style="display: none;" id="divSwimsuit">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <center><a href="javascript:toggle('divSwimsuit');javascript:toggle('divSwimsuit2');"><img alt="" src="images/wooltoteflon.gif" style="width: 641px; height: 400px;        border-width: 0px;border-style: solid;" /></a>
+            <p> SwimSport online magazine, April 2000</p>
+            </center></td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<div id="divSwimsuit2" style="display: none;">
+<table width="100%" cellpadding="5" border="1">
+    <tbody>
+        <tr>
+            <td>
+            <center><img alt="" src="images/bodysuits_b.jpg" style="width: 300px; height: 287px;" />
+            <p> <img alt="" src="images/bodysuit_final.jpg" style="width: 191px; height: 136px;" /> <img alt="" src="images/klim_fastskin.jpg" style="width: 177px; height: 167px;" /> </p>
+            </center> </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p>Example of how fluid forces affect motion of projectiles<br />
+Gravity and air density <a href="http://biomechanics.byu.edu/onlinebook/gravity.html" class="LNKCrosslink">variations</a></p>
+<p>Air density is based upon:</p>
+<ul>
+  <li>Air pressure</li>
+  <li>Temperature</li>
+  <li>Humidity</li>
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+
+
+ 
+        
+        <!--  End content here . -->
+
+   
+    <script>
+function includeHTML() {
+  var z, i, elmnt, file, xhttp;
+  /* Loop through a collection of all HTML elements: */
+  z = document.getElementsByTagName("*");
+  for (i = 0; i < z.length; i++) {
+    elmnt = z[i];
+    /*search for elements with a certain atrribute:*/
+    file = elmnt.getAttribute("w3-include-html");
+    if (file) {
+      /* Make an HTTP request using the attribute value as the file name: */
+      xhttp = new XMLHttpRequest();
+      xhttp.onreadystatechange = function() {
+        if (this.readyState == 4) {
+          if (this.status == 200) {elmnt.innerHTML = this.responseText;}
+          if (this.status == 404) {elmnt.innerHTML = "Page not found.";}
+          /* Remove the attribute, and call this function once more: */
+          elmnt.removeAttribute("w3-include-html");
+          includeHTML();
+        }
+      } 
+      xhttp.open("GET", file, true);
+      xhttp.send();
+      /* Exit the function: */
+      return;
+    }
+  }
+}
+</script>
+    
+    <script>
+includeHTML();
+</script>
+</body>
+</html> 

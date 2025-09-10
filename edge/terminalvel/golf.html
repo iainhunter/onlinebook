@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+	<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<!-- Optional theme -->
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+<!-- Latest compiled and minified JavaScript -->
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+</head>
+
+	<style>
+		#container {
+			width: 600px;
+			height: 600px;
+			position: relative;
+			background: #D8F2F0;
+		}
+		#ball {
+			border-radius: 50%;
+			width: 5px;
+			height: 5px;
+			position: absolute;
+			left=0;
+			top=600;
+			background-color: #0F2D40;
+		}
+	</style>
+	
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-6 col-md-offset-3">
+      <h1 class="text-center">Golf Simulator</h1>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <hr>
+  <div class="row">
+  <div class="table-responsive">          
+  <table width="600" class="table" border="1">
+    <thead>
+      <tr>
+        <th class="col-xs-1">Diameter (cm)</th>
+		  <th class="col-xs-1">Air Density (kg/m<sup>3</sup>)</th>
+        <th class="col-xs-1">Spin (rpm)</th>
+        <th class="col-xs-1">Initial Vel (m/s)</th>
+        <th class="col-xs-1">Initial Angle (deg)</th>
+        <th class="col-xs-1">Wind (m/s)</th>
+      <th class="col-xs-1">Mass (kg)</th>
+		  <th class="col-xs-1">Gravity (m/s<sup>2</sup>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" id="txtDiam" value="4.27"></td>
+        <td><input type="text" id="txtAir" value="1.204"></td>
+        <td><input type="text" id="txtSpin" value="2000"></td>
+        <td><input type="text" id="txtVel" value="50"></td>
+        <td><input type="text" id="txtAng" value="20"></td>
+        <td><input type="text" id="txtWind" value="0"></td>
+        <td><input type="text" id="txtMass" value="0.046"></td>
+        <td><input type="text" id="txtGrav" value="-9.80"></td>
+      </tr>
+    </tbody>
+  </table>
+
+	  </div>	  
+
+	  <div id ="container"><div id="ball"></div></div>
+	  
+	  <button onclick="startSwing()">Swing</button>
+	  
+  </div>
+</div>
+	
+<script>
+
+
+function startSwing() {
+	//Import data
+	var Scaling = 2;
+	var Diameter = document.getElementById('txtDiam').value; 
+	var Density = document.getElementById('txtAir').value; 
+	var Spin = document.getElementById('txtSpin').value; 
+	var Velocity = document.getElementById('txtVel').value; 
+	var Angle = document.getElementById('txtAng').value; 
+	var Wind = document.getElementById('txtWind').value; 
+	var Mass = document.getElementById('txtMass').value; 
+	var Gravity = document.getElementById('txtGrav').value; 
+	var xVel=Velocity*Math.cos(Angle/57.3);
+	var yVel=Velocity*Math.sin(Angle/57.3);
+	Diameter = Diameter/100;
+	
+//Animate Ball
+	var timeIncrement = 0.01;
+	var elem = document.getElementById("ball");   
+	var xPos = 0;
+	var yPos = 0;
+	var Time = 0;
+	var dragCoef = 0.25;
+	var xForce = 0;
+	var Area = 0;
+	var YPosGraph = 0;
+	var XPosGraph = 0;
+	Area = Math.PI*Math.pow(Diameter/2,2);
+	xForce = 0.5*dragCoef*Area*Density*Math.pow(xVel,2);
+	var id = setInterval(frame, 10);
+  	
+	function frame() {
+    	if (yPos > 600 || xPos > 600) {
+    	clearInterval(id);
+    } else {
+		xForce = 0.5*dragCoef*Area*Density*Math.pow(xVel,2);xVel = xVel - xForce/Mass*timeIncrement;
+		xPos = xPos + xVel * timeIncrement;
+		yPos = yPos + yVel * timeIncrement;
+		xVel = xVel - xForce / Mass * timeIncrement;
+		xPosGraph = xPos * Scaling;
+		yPosGraph = yPos * Scaling;
+		yPosGraph  = 600 - yPos;
+		elem.style.top = yPosGraph + 'px'; 
+		elem.style.left = xPosGraph + 'px'; 
+		console.log("Drag Force: " + xForce + " xPos: " + xPos + " yPos: " + yPos);
+		console.log("Time: " + Time + " xVel: " + xVel + " yVel: " + yVel);
+		Time=Time+0.01;
+    }
+  }
+}
+
+</script>
+	
+
+	
+</body>
+</html>

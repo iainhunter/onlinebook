@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Images</title>
+</head>
+<body>
+
+<form action="uploadimages.php" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="upload_token" value="your_secret_token">
+  Select images to upload:
+  <input type="file" name="filesToUpload[]" id="filesToUpload" multiple> 
+  <input type="submit" value="Upload Images" name="submit">
+</form>
+
+</body>
+</html>

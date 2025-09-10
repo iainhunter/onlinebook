@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Dynamic Quiz Project</title>
+		<link type='text/css' rel='stylesheet' href='css/quizzes.css'/>
+        <link type='text/css' rel='stylesheet' href='css/alert.css'/>
+		<link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Open Sans"/>
+	</head>
+	<body>
+    
+    <script>var ALERT_TITLE = "Oops!";
+var ALERT_BUTTON_TEXT = "Ok";
+
+if(document.getElementById) {
+    window.alert = function(txt) {
+        createCustomAlert(txt);
+    }
+}
+</script>
+
+	<div class="cqProblem">
+        <div class="main">
+        	<div class="cqpanel">
+                 <div id="cqtitle">
+                     <h1>Concept Quiz: Forces</h1>
+                 </div>
+                 <br/>
+                 <div id="quiz"></div>
+                 <div class="cqbutton" id="next"><a href="#"><font color="dadada">Next</font></a></div>
+                 <div class="cqbutton" id="prev"><a href="#"><font color="dadada">Prev</font></a></div>
+                 <div class="cqbutton" id="start"> <a href="#"><font color="dadada">Start Over</font></a></div>
+             </div>
+         </div>
+     </div>
+
+		<script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js'></script>
+		<script type="text/javascript" src='js/questions.json'></script>
+		<script type='text/javascript' src='js/quizforces.js'></script>
+	</body>
+</html>

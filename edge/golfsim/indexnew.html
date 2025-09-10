@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+	<link href="https://fonts.googleapis.com/css?family=Karla" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Caveat" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Roboto:500" rel="stylesheet">
+	</head>
+
+<style>
+.item0 { grid-area: header; font-family: 'Roboto', sans-serif; font-size: 50px; color: #D8F2F0; background-color: #0F2D40;}
+.item1 { grid-area: header1; font-family: 'Karla', sans-serif; font-size: 16px;	color: #D8F2F0; background-color: #296B73;}
+.item2 { grid-area: header2; font-family: 'Karla', sans-serif; font-size: 16px;	color: #D8F2F0; background-color: #296B73;}
+.item3 { grid-area: header3; font-family: 'Karla', sans-serif; font-size: 16px;	color: #D8F2F0; background-color: #296B73;}
+.item4 { grid-area: header4; font-family: 'Karla', sans-serif; font-size: 16px;	color: #D8F2F0; background-color: #296B73;}
+.item5 { grid-area: data1; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item6 { grid-area: data2; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item7 { grid-area: data3; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item8 { grid-area: data4; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item9 { grid-area: header5; font-family: 'Karla', sans-serif; font-size: 16px;	color: #D8F2F0; background-color: #296B73;}
+.item10 { grid-area: header6; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item11 { grid-area: header7; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item12 { grid-area: header8; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item13 { grid-area: data5; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item14 { grid-area: data6; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item15 { grid-area: data7; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item16 { grid-area: data8; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item17 { grid-area: position; background-color: #D8F2F0;}
+.item18 { grid-area: header9; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item19 { grid-area: header10; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item20 { grid-area: header11; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item21 { grid-area: header12; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item22 { grid-area: data9; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item23 { grid-area: data10; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item24 { grid-area: data11; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item25 { grid-area: data12; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item26 { grid-area: header13; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item27 { grid-area: header14; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item28 { grid-area: header15; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item29 { grid-area: header16; font-family: 'Karla', sans-serif; font-size: 16px; color: #D8F2F0; background-color: #296B73;}
+.item30 { grid-area: data13; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item31 { grid-area: data14; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item32 { grid-area: data15; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item33 { grid-area: data16; font-family: 'Karla', sans-serif; font-size: 16px; color: #000000; background-color: #D8F2F0;}
+.item34 { grid-area: hVel; background-color: #D8F2F0;}
+.item35 { grid-area: vVel; background-color: #D8F2F0;}
+.item36 { grid-area: hAcc; background-color: #D8F2F0;}
+.item37 { grid-area: vAcc; background-color: #D8F2F0;}
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+	'header header header header header header header header'
+    'header1 header2 header3 header4 header9 header10 header11 header12'
+    'data1 data2 data3 data4 data9 data10 data11 data12'
+    'header5 header6 header7 header8 header13 header14 header15 header16'
+    'data5 data6 data7 data8 data13 data14 data15 data16'
+	'position position position position hVel hVel vVel vVel'
+	'position position position position hAcc hAcc vAcc vAcc'
+    ;
+    
+  grid-gap: 1px;
+  background-color: #D8F2F0;
+  padding: 0px;
+  max-width: 600px;
+}
+.grid-container > div {
+  text-align: center;
+  padding: 0px 0;
+  font-size: 16px;
+}
+	
+    #ball {
+        border-radius: 50%;
+        width: 5px;
+        height: 5px;
+        position: relative;
+        left: 0px;
+        top: -12px;
+        background-color: #0F2D40;
+    }
+	
+	#cup {
+        width: 4px;
+        height: 4px;
+        position: relative;
+		left: 346.5px;
+        top: -12px;
+        background-color: #0F2D40;
+	}
+	
+button {
+	-moz-box-shadow:inset 0px 1px 0px 0px #ffffff;
+	-webkit-box-shadow:inset 0px 1px 0px 0px #ffffff;
+	box-shadow:inset 0px 1px 0px 0px #ffffff;
+	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #ffffff), color-stop(1, #f6f6f6));
+	background:-moz-linear-gradient(top, #ffffff 5%, #f6f6f6 100%);
+	background:-webkit-linear-gradient(top, #ffffff 5%, #f6f6f6 100%);
+	background:-o-linear-gradient(top, #ffffff 5%, #f6f6f6 100%);
+	background:-ms-linear-gradient(top, #ffffff 5%, #f6f6f6 100%);
+	background:linear-gradient(to bottom, #ffffff 5%, #f6f6f6 100%);
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#f6f6f6',GradientType=0);
+	background-color:#ffffff;
+	-moz-border-radius:6px;
+	-webkit-border-radius:6px;
+	border-radius:6px;
+	border:1px solid #dcdcdc;
+	display:inline-block;
+	cursor:pointer;
+	color:#666666;
+	font-family: 'Karla', sans-serif;
+	font-size:15px;
+	font-weight:bold;
+	padding:6px 24px;
+	width: 90px;
+	text-decoration:none;
+	text-shadow:0px 1px 0px #ffffff;
+
+}
+button:hover {
+	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #f6f6f6), color-stop(1, #ffffff));
+	background:-moz-linear-gradient(top, #f6f6f6 5%, #ffffff 100%);
+	background:-webkit-linear-gradient(top, #f6f6f6 5%, #ffffff 100%);
+	background:-o-linear-gradient(top, #f6f6f6 5%, #ffffff 100%);
+	background:-ms-linear-gradient(top, #f6f6f6 5%, #ffffff 100%);
+	background:linear-gradient(to bottom, #f6f6f6 5%, #ffffff 100%);
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#f6f6f6', endColorstr='#ffffff',GradientType=0);
+	background-color:#f6f6f6;
+}
+button:active {
+}
+	
+</style>
+
+<body style="background-color:#D8F2F0">
+    <div class="grid-container">
+		
+		<!-- Title -->
+		<div class="item0"><font size="+2">Golf Simulator</font></div>
+
+    	<!-- First Header Row -->
+		<div class="item1"><center>Diameter (cm)</center></div>
+		<div class="item2"><center>Air Density (kg/m<sup>3</sup>)</center></div>
+		<div class="item3"><center>Spin (rpm)</center></div>
+		<div class="item4"><center>Initial Vel (m/s)</center></div>
+
+		<!-- First Input Row -->
+		<div class="item5"><input style="text-align:right;" type="text" id="txtDiam" size="6" value="4.27"></div>
+		<div class="item6"><input style="text-align:right;" type="text" id="txtAir" size="6" value="1.204"></div>
+		<div class="item7"><input style="text-align:right;" type="text" id="txtSpin" size="6" value="2000"></div>
+		<div class="item8"><input style="text-align:right;" type="text" id="txtVel" size="6" value="72"></div>
+		
+		<!-- Second Header Row -->
+		<div class="item9"><center>Initial Angle (deg)</center></div>
+		<div class="item10"><center>Wind (m/s)</center></div>
+		<div class="item11"><center>Mass (kg)</center></div>
+		<div class="item12"><center>Gravity (m/s<sup>2</sup>)</center></div>
+
+		<!-- Second Input Row -->
+		<div class="item13"><input style="text-align:right;" type="text" id="txtAng" size="6" value="20"></div>
+		<div class="item14"><input style="text-align:right;" type="text" id="txtWind" size="6" value="0"></div>
+		<div class="item15"><input style="text-align:right;" type="text" id="txtMass" size="6" value="0.046"></div>
+		<div class="item16"><input style="text-align:right;" type="text" id="txtGrav" size="6" value="-9.8"></div>
+		
+		<!-- Position Graph -->
+        <div class="item17">
+			<canvas id="myCanvas" width="600" height="300" style="border:0px solid #000000; position: relative; background-color: #3E8C84;"></canvas>
+			<button style = "position:absolute; top: 210px; left: 480px;" id="btnStart" onclick="startSwing()">Swing</button>
+			<button style = "position:absolute; top: 250px; left: 480px;" onclick="clearSwing()">Clear</button>
+			<div id="ball"></div>
+			<div id="cup"></div>
+        </div>
+
+    <!-- Output Table -->
+	<div class="item18"><center>Initial Horz Vel (m/s)</center></div>
+	<div class="item19"><center>Initial Vert Vel (m/s)</center></div>
+	<div class="item20"><center>Initial Drag Force (N)</center></div>
+	<div class="item21"><center>Initial Lift Force (N)</center></div>
+    
+	<div class="item22"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtHVel" size="6" value=""></div>
+    <div class="item23"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtVVel" size="6" value=""></div>
+    <div class="item24"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtDrag" size="6" value=""></div>
+    <div class="item25"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtLift" size="6" value=""></div>
+    
+	<div class="item26"><center>Max Height (m)</center></div>
+	<div class="item27"><center>Horz Disp During Flight (m)</center></div>
+	<div class="item28"><center>Total Horz Disp (m)</center></div>
+	<div class="item29"><center>Flight Time (s)</center></div>
+    
+	<div class="item30"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtMaxH" size="6" value=""></div>
+    <div class="item31"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtDispFlight" size="6" value=""></div>
+    <div class="item32"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtTotalDisp" size="6" value=""></div>
+    <div class="item33"><input readonly style="text-align:center; border-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); font-family: 'Roboto', sans-serif; font-size: 1.25em;" type="text" id="txtFT" size="6" value=""></div>
+	
+	<!--  Velocity and Acceleration Graphs  -->
+	<div class="item34"><canvas id="HvelCanvas" width="300" height="150" style="border:0px solid #000000; background-color: #3E8C84"></canvas></div>
+    <div class="item35"><canvas id="VvelCanvas" width="300" height="150" style="border:0px solid #000000; background-color: #3E8C84"></canvas></div>
+    <div class="item36"><canvas id="HaccCanvas" width="300" height="150" style="border:0px solid #000000; background-color: #3E8C84"></canvas></div>  
+    <div class="item37"><canvas id="VaccCanvas" width="300" height="150" style="border:0px solid #000000; background-color: #3E8C84"></canvas></div>
+</div>
+
+            <script>
+				var firstframe = 1;
+				
+				clearSwing();
+				
+				function clearSwing() {
+					//Clear Position Graph
+					var c = document.getElementById("myCanvas");
+					var ctx = c.getContext("2d");
+					ctx.fillStyle="#3E8C84";
+					ctx.fillRect(0,0,c.width,c.height);
+					
+					var cHVel = document.getElementById("HvelCanvas");
+					var ctxHVel = cHVel.getContext("2d");
+					ctxHVel.fillStyle="#3E8C84";
+					ctxHVel.fillRect(0,0,cHVel.width,225);
+					var cVVel = document.getElementById("VvelCanvas");
+					var ctxVVel = cVVel.getContext("2d");
+					ctxVVel.fillStyle="#3E8C84";
+					ctxVVel.fillRect(0,0,cVVel.width,225);
+					var cHAcc = document.getElementById("HaccCanvas");
+					var ctxHAcc = cHAcc.getContext("2d");
+					ctxHAcc.fillStyle="#3E8C84";
+					ctxHAcc.fillRect(0,0,cHAcc.width,225);
+					var cVAcc = document.getElementById("VaccCanvas");
+					var ctxVAcc = cVAcc.getContext("2d");
+					ctxVAcc.fillStyle="#3E8C84";
+					ctxVAcc.fillRect(0,0,cVAcc.width,225);
+
+					//Add text to graphs
+					ctxHVel.fillStyle = "#000000";
+					ctxHVel.font = "18px Arial";
+					ctxHVel.fillText("Horizontal Velocity",64,20);
+					ctxHVel.font = "12px Arial";
+					ctxHVel.fillText("Zero Line",244,145);
+					
+					ctxVVel.fillStyle = "#000000";
+					ctxVVel.font = "18px Arial";
+					ctxVVel.fillText("Vertical Velocity",84,20);
+					ctxVVel.font = "12px Arial";
+					ctxVVel.fillText("Zero Line",244,72);
+					
+					ctxHAcc.fillStyle = "#000000";
+					ctxHAcc.font = "18px Arial";
+					ctxHAcc.fillText("Drag Force",56,20);
+					ctxHAcc.font = "12px Arial";
+					ctxHAcc.fillText("Zero Line",244,145);
+					
+					ctxVAcc.fillStyle = "#000000";
+					ctxVAcc.font = "18px Arial";
+					ctxVAcc.fillText("Lift Force",70,20);
+					ctxVAcc.font = "12px Arial";
+					ctxVAcc.fillText("Zero Line",244,145);
+					
+					
+					firstframe=0;
+					document.getElementById("btnStart").disabled = false;
+				}
+                function startSwing() {
+					//Check for reasonable numbers
+					if (!(parseFloat(document.getElementById('txtDiam').value)<11 && parseFloat(document.getElementById('txtDiam').value)>0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Diameter must be between 0 and 11",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtAir').value)<=2 && parseFloat(document.getElementById('txtAir').value)>=0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Air Density must be between 0 and 2",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtSpin').value)<=5000 && parseFloat(document.getElementById('txtSpin').value)>=0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Spin must be between 0 and 5000",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtVel').value)<=100 && parseFloat(document.getElementById('txtVel').value)>=0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Initial Vel must be between 0 and 100",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtAng').value)<=60 && parseFloat(document.getElementById('txtAng').value)>=0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Initial Ang must be between 0 and 60",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtWind').value)<=10 && parseFloat(document.getElementById('txtWind').value)>=-10)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Wind must be between -10 and 10",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtMass').value)<=1 && parseFloat(document.getElementById('txtMass').value)>=0)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Mass must be between 0 and 1",20,65);
+						firstframe=0;
+						return;
+					}
+					if (!(parseFloat(document.getElementById('txtGrav').value)<=100 && parseFloat(document.getElementById('txtGrav').value)>=-100)) {
+						var c = document.getElementById("myCanvas");
+						var ctx = c.getContext("2d");
+						ctx.font = "26px Roboto";
+						ctx.strokeStyle="#0F2D40";
+						ctx.fillStyle="#0F2D40";
+						ctx.fillText("Gravity must be between -100 and 0",20,65);
+						firstframe=0;
+						return;
+					}
+					//Disable Swing button
+					document.getElementById("btnStart").disabled = true;
+					
+                    //Import data
+                    var Scaling = 1.5;
+                    var Diameter = parseFloat(document.getElementById('txtDiam').value);
+                    var Density = parseFloat(document.getElementById('txtAir').value);
+                    var Spin = parseFloat(document.getElementById('txtSpin').value);
+                    var Velocity = parseFloat(document.getElementById('txtVel').value);
+                    var Angle = parseFloat(document.getElementById('txtAng').value);
+                    var Wind = parseFloat(document.getElementById('txtWind').value);
+                    var Mass = parseFloat(document.getElementById('txtMass').value);
+                    var Gravity = parseFloat(document.getElementById('txtGrav').value);
+					if (Gravity>0) {
+						Gravity=-Gravity;
+					}
+					var maxHeight = 0;
+					var maxFlightDisp = 0;
+                    var xVel = Velocity * Math.cos(Angle / 57.3);
+                    var yVel = Velocity * Math.sin(Angle / 57.3);
+                    Diameter = Diameter / 100;
+
+                    //Animate Ball
+                    var timeIncrement = 0.01;
+                    var elem = document.getElementById("ball");
+                    var xPos = 0;
+                    var yPos = 0;
+                    var Time = 0;
+                    var dragCoef = 0.21;
+                    var liftCoef = 0.14;
+                    var xForce = 0;
+                    var yForce = 0;
+                    var Area = 0;
+                    var YPosGraph = 0;
+                    var XPosGraph = 0;
+					var xPosPrev = 0;
+					var yPosPrev = 0;
+					var Landed = 0;
+					var xVelPrev = 0;
+					var yVelPrev = 0;
+					var VelTime = 0;
+					
+					Area = Math.PI * Math.pow(Diameter / 2, 2);
+                    xForce = 0.5 * dragCoef * Area * Density * Math.pow(xVel - Wind, 2);
+					console.log(xForce);
+                    liftCoef = 0.1 * Spin;
+					yForce = 0.5 * liftCoef * 4 * Math.PI * Math.pow((0.5 * Diameter * 0.01), 2) * Density * Math.pow(xVel - Wind, 2);
+					
+                    document.getElementById("txtDrag").value = round(xForce,2);
+					document.getElementById("txtLift").value = round(yForce,2);
+					document.getElementById("txtHVel").value = round(xVel,2);
+					document.getElementById("txtVVel").value = round(yVel,2);
+					var id = setInterval(frame, 1);
+					
+					var c = document.getElementById("myCanvas");
+					var ctx = c.getContext("2d");
+					ctx.moveTo(xPosPrev,300-yPosPrev);
+					ctx.beginPath();
+					
+					var cHVel = document.getElementById("HvelCanvas");
+					var cVVel = document.getElementById("VvelCanvas");
+					var cHAcc = document.getElementById("HaccCanvas");
+					var cVAcc = document.getElementById("VaccCanvas");
+					var ctxHVel = cHVel.getContext("2d");
+					var ctxVVel = cVVel.getContext("2d");
+					var ctxHAcc = cHAcc.getContext("2d");
+					var ctxVAcc = cVAcc.getContext("2d");
+					ctxHVel.beginPath();
+					ctxHVel.moveTo(300,150)
+					ctxHVel.lineTo(0,150);
+					ctxHVel.stroke
+					ctxVVel.beginPath();
+					ctxVVel.moveTo(300,75)
+					ctxVVel.lineTo(0,75);
+					ctxVVel.stroke
+					ctxHAcc.beginPath();
+					ctxHAcc.moveTo(300,150)
+					ctxHAcc.lineTo(0,150);
+					ctxHAcc.stroke
+					ctxVAcc.beginPath();
+					ctxVAcc.moveTo(300,150)
+					ctxVAcc.lineTo(0,150);
+					ctxVAcc.stroke
+					
+					//Add text to graphs
+					ctxHVel.font = "18px Arial";
+					ctxHVel.fillText("Horizontal Velocity",64,20);
+					ctxHVel.font = "12px Arial";
+					ctxHVel.fillText("Zero Line",244,145);
+					ctxVVel.font = "18px Arial";
+					ctxVVel.fillText("Vertical Velocity",84,20);
+					ctxVVel.font = "12px Arial";
+					ctxVVel.fillText("Zero Line",244,72);
+					ctxHAcc.font = "18px Arial";
+					ctxHAcc.fillText("Drag Force",56,20);
+					ctxHAcc.font = "12px Arial";
+					ctxHAcc.fillText("Zero Line",244,145);
+					ctxVAcc.font = "18px Arial";
+					ctxVAcc.fillText("Lift Force",70,20);
+					ctxVAcc.font = "12px Arial";
+					ctxVAcc.fillText("Zero Line",244,145);
+					
+					
+                    function frame() {
+
+					//Remove text
+					if (firstframe==0) {
+						ctx.fillStyle = "#3E8C84";
+						ctx.strokeStyle="#3E8C84";
+						ctx.beginPath();
+						ctx.rect(20, 0, 500, 69);
+						ctx.fill();
+						firstframe=1;
+						ctx.beginPath();
+						ctx.strokeStyle="#0F2D40";
+					}
+						
+						if ( xPos > 600) {
+							{
+								clearInterval(id);
+								ctx.stroke();
+								Landed = 0;
+							}
+                        } else {
+							//Check whether the ball hit the ground
+							if (timeIncrement>0.5 && yPos<0.1) {
+								Landed = 1;
+								yPos = 0;
+								yVel = 0;
+								xVel = xVel - 0.1;
+							}
+							
+                            //Calculate New Horz Position
+							xPos = xPos + xVel * timeIncrement;
+							//Calculate Horz Force
+							xForce = 0.5 * dragCoef * Area * Density * Math.pow(xVel - Wind, 2);
+                            if (xVel < 0) {
+                                xVel = 0;
+                            }
+							//Calculate new Horz Vel
+                            xVel = xVel - xForce / Mass * timeIncrement;
+                            
+							yPos = yPos + yVel * timeIncrement;
+                    		liftCoef = 0.1 * Spin;
+							liftForce = 0.5 * liftCoef * 4 * Math.PI * Math.pow((0.5 * Diameter * 0.01), 2) * Density * Math.pow(xVel + Wind, 2);
+							
+							yForce = Gravity*Mass + liftForce;            
+							//Add force of gravity and lift force
+                            yVel = yVel + yForce / Mass * timeIncrement;  //Calculate new velocity based upon accelerations
+                            
+                            xPosGraph = xPos * Scaling;
+                            yPosGraph = yPos * Scaling;
+                            yPosGraph = -12-yPos * Scaling;
+                            elem.style.top = yPosGraph + 'px';
+                            elem.style.left = xPosGraph + 'px';
+                            
+							//Draw curve
+							ctx.lineTo(xPos * Scaling, 297 - yPos * Scaling);
+							ctx.lineWidth = 0.1;
+							ctx.stroke();
+							xPosPrev = xPos * Scaling;
+							yPosPrev = yPos * Scaling;
+                            
+							//Draw Horz Velocity Graph
+							ctxHVel.strokeStyle = "#ffffff"
+							ctxHVel.lineWidth = 0.1;
+							ctxHVel.lineTo(VelTime, 150-xVel);
+							ctxHVel.stroke();
+							
+							//Draw Vert Velocity Graph
+							ctxVVel.strokeStyle = "#ffffff"
+							ctxVVel.lineWidth = 0.1;
+							ctxVVel.lineTo(VelTime, 75-yVel);
+							ctxVVel.stroke();
+							
+							//Draw Drag Force Graph
+							ctxHAcc.strokeStyle = "#ffffff"
+							ctxHAcc.lineWidth = 0.1;
+							ctxHAcc.lineTo(VelTime, 150-xForce/Mass*4);
+							ctxHAcc.stroke();
+							
+							//Draw Lift Force Graph
+							ctxVAcc.strokeStyle = "#ffffff"
+							ctxVAcc.lineWidth = 0.1;
+							ctxVAcc.lineTo(VelTime, 150-xForce/Mass*2);
+							ctxVAcc.stroke();
+							
+							VelTime = VelTime + 0.2;
+							xPosPrev = xPos;
+							yPosPrev = yPos;
+							
+							if (yPos>maxHeight) {
+								maxHeight=yPos;
+								document.getElementById("txtMaxH").value = round(maxHeight,2);
+							}
+							if (xPos>maxFlightDisp) {
+								maxFlightDisp=xPos;
+								if (Landed==0) {
+									document.getElementById("txtDispFlight").value = round(maxFlightDisp,2);
+								}
+								document.getElementById("txtTotalDisp").value=round(maxFlightDisp,2);
+							}
+                            Time = Time + timeIncrement;
+							document.getElementById("txtFT").value = round(Time,2);
+							
+							if (yPos<0.1) {
+								Landed = 1;
+								yPos = 0;
+								yVel = 0;
+								xVel = xVel - 0.1;
+								document.getElementById("btnStart").disabled = false;
+							}
+							if (xVel<0.01) {
+								clearInterval(id);
+								ctx.stroke();
+								Landed = 0;
+								if(xPos>230.9 && xPos<231.9) {
+									elem.style.top = -8 + 'px';
+									ctx.font = "60px Caveat";
+									ctx.strokeStyle="#0F2D40";
+									ctx.fillStyle="#0F2D40";
+									ctx.fillText("You made it!!",100,65);
+									firstframe=0;
+									document.getElementById("btnStart").disabled = false;
+								}
+							}
+							
+                        }
+                    }
+                }
+				
+				
+function round(value, decimals) {
+	return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
+}				
+
+	</script>
+
+</body>
+
+</html>

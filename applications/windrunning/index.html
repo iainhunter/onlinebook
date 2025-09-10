@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta property="og:title" content="Air Resistance in Running">
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Resistance in Running</title>
+<!-- Add the Chart.js CDN here -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Make sure your own script file is included after Chart.js -->
+<script src="scripts.js" defer></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <h1>Air Resistance in Running</h1>
+  <div class="info-box">
+    <dl>
+      <dt><strong>Select a running speed and windspeed.  Add more rows as needed.  Negative windspeeds represent headwinds (working in opposition to the running direction).</strong></dt>
+      <dt>Coefficient of drag: 1.0</dt>
+      <dt>Frontal area: 0.6 m²</dt>
+      <dt>Air density: 1.2 kg/m³</dt>
+    </dl>
+  </div>
+  <!-- Add Row Button -->
+  <div class="main-content">
+    <div class="table-container">
+        <button id="addRowButton">Add Row</button>
+        <table id="speedWindTable">
+      <thead>
+        <tr>
+          <th>Running speed (m/s)</th>
+          <th>Windspeed (m/s)</th>
+          <th>Drag force (N)</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <!-- Rows will be added by JavaScript -->
+      </tbody>
+    </table>
+</div>
+<div class="chart-container">
+  <canvas id="scatterChart"></canvas>
+</div>
+</div>

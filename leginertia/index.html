@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angular Inertia Calculator</title>
+    <style>
+        /* Add some basic styles for layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        img {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="scripts.js"></script>
+    
+    <div class="container">
+        <!-- Image Display -->
+        <img src="lagat.jpg" alt="Leg during swing phase">
+
+        <!-- Sliders -->
+        <div class="input-group">
+            <label for="kneeAngle">Knee Angle:</label>
+            <input type="range" id="kneeAngle" name="kneeAngle" min="0" max="180">
+            <span id="kneeAngleValue">90</span>°
+        </div>
+
+        <div class="input-group">
+            <label for="ankleAngle">Ankle Angle:</label>
+            <input type="range" id="ankleAngle" name="ankleAngle" min="0" max="180">
+            <span id="ankleAngleValue">90</span>°
+        </div>
+
+        <!-- Text boxes for input parameters -->
+        <div class="input-group">
+            <label for="thighMass">Thigh Mass (kg):</label>
+            <input type="text" id="thighMass" value="9.6">
+        </div>
+
+        <div class="input-group">
+            <label for="shankMass">Shank Mass (kg):</label>
+            <input type="text" id="shankMass" value="2.9">
+        </div>
+
+        <div class="input-group">
+            <label for="ankleMass">Ankle Mass (kg):</label>
+            <input type="text" id="ankleMass" value="0.9">
+        </div>
+
+        <!-- NOTE: Add more text boxes for other parameters as needed -->
+
+        <!-- Output -->
+        <div class="input-group">
+            <label for="angularInertia">Overall Angular Inertia:</label>
+            <input type="text" id="angularInertia" readonly>
+        </div>
+
+        <button onclick="calculateInertia()">Calculate</button>
+    </div>
+
+    <!-- JavaScript for updating slider values and calculations -->
+    <script>
+        // Update slider values
+        document.getElementById('kneeAngle').addEventListener('input', function (e) {
+            document.getElementById('kneeAngleValue').textContent = e.target.value;
+        });
+
+        document.getElementById('ankleAngle').addEventListener('input', function (e) {
+            document.getElementById('ankleAngleValue').textContent = e.target.value;
+        });
+
+        function calculateInertia() {
+            // TODO: Implement the calculation logic here
+            // Placeholder logic for now
+            const inertia = 0; // Placeholder value
+            document.getElementById('angularInertia').value = inertia;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+// Sample Media Player using HTML5's Media API
+// 
+// Ian Devlin (c) 2012
+// http://iandevlin.com
+// http://twitter.com/iandevlin
+//
+// This was written as part of an article for the February 2013 edition of .net magazine (http://netmagazine.com/)
+-->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Joint Actions</title>
+    <link href="media-player.css" rel="stylesheet" />
+    <script src="media-player.js"></script>
+
+    <style>
+        .item1 {
+            grid-area: header;
+			max-width: 800px;
+        }
+
+        .item2 {
+            grid-area: left;
+        }
+
+        .item3 {
+            grid-area: right;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-areas: 'header header' 'left right';
+            grid-gap: 10px;
+            padding: 10px;
+			max-width: 600px;
+        }
+
+        .grid-container>div {
+
+  			text-align: left;
+
+		}
+    </style>
+
+</head>
+
+<body style="background-color:#0F2D40">
+
+    <div class="grid-container">
+        <div class="item1">
+
+            <h1>&nbsp;</h1>
+            <div id="media-player">
+                <video id="media-video" controls height="280">
+		  	<source src="http://biomechanics.byu.edu/onlinebook/edge/jointactions/movies/shoulderabduction.mp4" type="video/mp4">
+			<source src="http://biomechanics.byu.edu/onlinebook/edge/jointactions/movies/shoulderabduction.webm" type="video/webm">
+		</video>
+                <div id="media-controls">
+                    <progress id="progress-bar" min="0" max="100" value="0">0% played</progress>
+                    <button id="replay-button" class="replay" title="replay" onclick="replayMedia();">Replay</button>
+                    <button id="play-pause-button" class="play" title="play" onclick="togglePlayPause();">Play</button>
+                    <button id="stop-button" class="stop" title="stop" onclick="stopPlayer();">Stop</button>
+
+                </div>
+
+            </div>
+		</div>
+
+            <div class="item2">
+                <div id="media-play-list">
+                    <h2>FRONTAL PLANE/ANTERIOR-POSTERIOR AXIS</h2>
+                    <ul id="play-list">
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderabduction.webm", "movies/shoulderabduction.mp4");'>Shoulder Abduction</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderadduction.webm", "movies/shoulderadduction.mp4");'>Shoulder Adduction</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/ulnadeviation.webm", "movies/ulnadeviation.mp4");'>Ulnar deviation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/radeviation.webm", "movies/radeviation.mp4");'>Radial deviation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/hipabduction.webm", "movies/hipabduction.mp4");'>Hip Abduction</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/hipadduction.webm", "movies/hipadduction.mp4");'>Hip Adduction</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/ankleinversion.webm", "movies/ankleinversion.mp4");'>Ankle inversion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/ankleeversion.webm", "movies/ankleeversion.mp4");'>Ankle eversion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/lateralflexion.webm", "movies/lateralflexion.mp4");'>Lateral flexion
+					</span></li>
+                    </ul>
+
+					<h2>TRANSVERSE PLANE/LONGITUDINAL AXIS</h2>
+                    <ul id='play-list'>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderintrot.webm", "movies/shoulderintrot.mp4");'>Shoulder Internal Rotation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderextrot.webm", "movies/shoulderextrot.mp4");'>Shoulder External Rotation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderhorzabd.webm", "movies/shoulderhorzabd.mp4");'>Shoulder horizontal abduction</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderhorzadd.webm", "movies/shoulderhorzadd.mp4");'>Shoulder horizontal adduction</span></li>
+
+                        <li><span class='play-item' onclick='loadVideo("movies/hipintrot.webm", "movies/hipintrot.mp4");'>Hip Internal Rotation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/hipextrot.webm", "movies/hipextrot.mp4");'>Hip External Rotation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/pronation.webm", "movies/pronation.mp4");'>Radio/ulnar pronation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/supination.webm", "movies/supination.mp4");'>Radio/ulnar supination</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/trunkrotation.webm", "movies/trunkrotation.mp4");'>Trunk rotation</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/neckrotation.webm", "movies/neckrotation.mp4");'>Neck rotationotation</span></li>
+                    </ul>
+					
+					
+                   
+
+
+                </div>
+		</div>
+
+
+
+                <div class="item3">
+					<div id="media-play-list">
+ <h2>SAGITTAL PLANE/TRANSVERSE AXIS</h2>
+                    <ul id="play-list">
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderflexion.webm", "movies/shoulderflexion.mp4");'>Shoulder Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/shoulderextension.webm", "movies/shoulderextension.mp4");'>Shoulder Extension</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/elbowflexion.webm", "movies/elbowflexion.mp4");'>Elbow Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/elbowextension.webm", "movies/hipelbowextensionextension.mp4");'>Elbow Extension</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/wristflexion.webm", "movies/wristflexion.mp4");'>Wrist Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/wristextension.webm", "movies/wristextension.mp4");'>Wrist Extension</span></li>
+
+                        <li><span class='play-item' onclick='loadVideo("movies/hipflexion.webm", "movies/hipflexion.mp4");'>Hip Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/hipextension.webm", "movies/hipextension.mp4");'>Hip Extension</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/kneeflexion.webm", "movies/kneeflexion.mp4");'>Knee Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/kneeextension.webm", "movies/kneeextension.mp4");'>Knee Extension</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/plantarflexion.webm", "movies/plantarflexion.mp4");'>Plantar Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/dorsiflexion.webm", "movies/dorsiflexion.mp4");'>Dorsiflexion</span></li>
+
+                        <li><span class='play-item' onclick='loadVideo("movies/trunkflexion.webm", "movies/trunkflexion.mp4");'>Trunk Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/trunkextension.webm", "movies/trunkextension.mp4");'>Trunk Extension</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/neckflexion.webm", "movies/neckflexion.mp4");'>Neck Flexion</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/neckextension.webm", "movies/neckextension.mp4");'>Neck Extension</span></li>
+                    </ul>
+
+
+                    <h2>MULIT-AXIS</h2>
+                    <ul id='play-list'>
+                        <li><span class='play-item' onclick='loadVideo("movies/anklesupination.webm", "movies/anklesupination.mp4");'>Supination</span></li>
+                        <li><span class='play-item' onclick='loadVideo("movies/anklepronation.webm", "movies/anklepronation.mp4");'>Pronation</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

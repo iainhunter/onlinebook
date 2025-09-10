@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+	
+	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1zO2xj6UzMQZAA/0Z5V6Z0e+5QPi4bSIa1zBrz+0fQzYmA6t1Yp1mZxO6Q5w1F9Y" crossorigin="anonymous">
+
+  
+  <style>
+	  body {
+		  font-family: Arial, sans-serif;
+	  }
+    *:focus {
+      outline: 1px dotted rgba(0, 0, 0, 0.3) !important;
+    }
+    h1, h2, h3, label {
+      font-weight: 400;
+    }
+    p, a {
+      font-weight: 300;
+    }
+    h1 {
+      font-size: 30px;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 45px 0 10px 0;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    p, a {
+      font-size: 16px;
+    }
+
+    .container-a {
+      max-width: 1750px;
+      margin: 45px auto 45px auto;
+    }
+    .content-card {
+      min-height: 600px;
+      padding: 15px 30px;
+      background: #fff;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.15), 
+                  0 0 4px 1px rgba(0, 0, 0, 0.02);
+    }
+    @media (max-width: 767px) {
+      .content-card {
+        padding: 15px 1vw;
+      }
+    }
+    .title {
+      margin: -16px 0 0 0;
+    }
+    .title h1 {
+      display: inline-block;
+      float: right;
+      margin: 0 0 0 0;
+      padding: 10px 15px 7.5px 15px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #fff;
+      background: #5c6bc0;
+      border-radius: 0 0 1px 1px;
+      box-shadow: 0px 1px 1px 0 rgba(0, 0, 0, 0.2);
+    }
+    .dropdown-a {
+      margin: 0px 0px 0px 0px;
+      display: inline-block; /* Added */
+    }
+    .dropdown-a button {
+      min-width: 160px;
+      padding: 7.5px 0px;
+      font-size: 16px;
+	  background-color: transparent;
+      border: none;
+    }
+    .dropdown-a button:hover,
+    .dropdown-a button:focus {
+		color: #121212;
+      	background-color: #efefef;
+    }
+    .dropdown-a.open button {
+		color: #121212;
+      	background-color: #efefef;
+      box-shadow: 0 1px 0 0 #ddd;
+    }
+    .dropdown-menu {
+      min-width: 160px;
+      margin-top: 1px;
+      padding: 0;
+      background: #fcfcfc;
+      border: none;
+      border-radius: 0 0px 2px 2px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    }
+    .dropdown-menu li a,
+    .dropdown-menu li h4 {
+      margin: 0;
+      padding: 5px 12.5px;
+      font-size: 14px;
+      color: #444;
+    }
+    .dropdown-menu li h4 {
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Custom CSS for button placement */
+    .dropdown-a {
+      margin-right: 0px; /* Added */
+    }
+  </style>
+</head>
+<body>
+
+      <div class="dropdown-a dropdown">
+        <button class="button-a dropdown-toggle" type="button" id="dropdownMenuChapters" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Chapters</button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <li><a href="forces.php">1. Forces</a></li>
+          <li><a href="linearkinematics.php">2. Linear Kinematics</a></li>
+          <li><a href="projectile.php">3. Projectile Motion</a></li>
+          <li><a href="linearkinetics.php">4. Linear Kinetics</a></li>
+          <li><a href="workenergy.php">5. Work &amp; Energy</a></li>
+          <li><a href="centerofmass.php">6. Torques &amp; Center of Mass</a></li>
+          <li><a href="jointactions.php">7. Joint Actions</a></li>
+          <li><a href="angularkinematics.php">8. Angular Kinematics</a></li>
+          <li><a href="angularkinetics.php">9. Angular Kinetics</a></li>
+          <li><a href="fluids.php">10. Fluid Mechanics</a></li>
+          <li><a href="musclemechanics.php">11. Muscle Mechanics</a></li>
+          <li><a href="emg.php">12. Electromyography</a></li>
+          <li><a href="application.php">13. Biomechanics Applied</a></li>
+          <li><a href="injurymechanics.php">14. Injury Mechanics</a></li>
+          <li><a href="glossary.php">Glossary</a></li>
+          <li><a href="extraproblems.php">Sample Problems</a></li>
+          <li><a href="equationsheet362.pdf">Equation Sheet</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown-a dropdown">
+        <button class="button-a dropdown-toggle" type="button" id="dropdownMenuLectures" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Lectures</button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <li><h4 class="dropdown-header">1. Forces</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=36cdffaa-1237-4a84-8a8d-a9e5011601a9">Forces</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=9d778845-b71c-4148-8344-a9e5011adad4">Friction</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fb5c6321-9d30-4f4a-b565-a9e5011f8f09">Resultants</a></li>
+			
+		  <li><h4 class="dropdown-header">2. Linear Kinematics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b7d18255-1428-4f80-ba90-aa020145a316">Part 1</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=dbbc11e4-6501-427f-9dd3-aa02014b14f8">Part 2</a></li>
+			
+		  <li><h4 class="dropdown-header">3. Projectiles</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e25e5f5d-5458-4188-b8de-aa020154f6ec">Part 1</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=d1991a6e-9de3-4ba4-a79a-aa03013de6da">Part 2</a></li>
+			
+		  <li><h4 class="dropdown-header">4. Linear Kinetics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=da40b2f8-6440-43ae-a014-aa02015fb0bd">Momentum</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=00ad9841-b12c-483c-9b87-aa180156a275">Impulse</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=13ffa4e4-92cd-4086-b7b0-aa180150db76">Motion</a></li>
+			
+		  <li><h4 class="dropdown-header">5. Work/Energy</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5f505581-4800-4f31-9e5a-aa180160b65f">Part 1</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=7b4a9e9d-b8e6-44a2-b057-aa18016693ef">Part 2</a></li>
+			
+		  <li><h4 class="dropdown-header">6. Torques</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4d080ae9-476f-41ee-8dae-aa530156a280">Torques</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=d85c4a18-d73e-4a42-8ebc-aa53015cf60c">Moment Arms</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=bbb902ff-f0e0-4517-a4ac-aa5301600ed3">Center of Mass</a></li>
+			
+		  <li><h4 class="dropdown-header">7. Joint Actions</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=103b0ae6-757e-48cd-b707-aa69014b30cc">Actions</a></li>
+			
+  		  <li><h4 class="dropdown-header">8. Angular Kinematics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=8e1904ce-19ae-449c-b8e4-aa69014f6e3c">Angular Motion</a></li>
+			
+		  <li><h4 class="dropdown-header">9. Angular Kinetics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=f78f3435-8327-40ce-9fe9-aa690154d359">Part 1</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=94a02be9-f8e8-436c-a9ef-aa69015c83c5">Part 2</a></li>
+			
+		  <li><h4 class="dropdown-header">10. Fluid Mechanics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3ed86e63-9a43-4634-b2ec-aa79014cd177">Buoyancy</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a5f85050-01c3-425a-a154-aa79015334fd">Application</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=28ec9d04-e8c6-4fbc-9701-aa790158e770">Lift</a></li>
+			
+		  <li><h4 class="dropdown-header">11. Muscle Mechanics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=cf0a1e44-a315-481b-aae9-aa79015d73a9">Muscle</a></li>
+			
+		  <li><h4 class="dropdown-header">12. Electromyography</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5d0c566e-aac2-4a1f-b2d9-aa8e00fdacf2">Muscle Activity</a></li>
+			
+		  <li><h4 class="dropdown-header">13. Biomechanics Applied</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=614d94bc-09d2-4c46-9272-aa8e010184ac">Application</a></li>
+			
+		  <li><h4 class="dropdown-header">14. Injury Mechanics</h4></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=25933611-f976-425c-8127-aa7d0112adb7">Part 1</a></li>
+          <li><a class="dropdown-item" href="https://byu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2d8e7dfc-78f0-40c7-8260-aa7d011bcc82">Part 2</a></li>
+
+        </ul>
+      </div>
+
+      <div class="dropdown-a dropdown">
+        <button class="button-a dropdown-toggle" type="button" id="dropdownMenuQuizzes" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Video Quizzes</button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+			<li><a href="vidlessonlongjump.php"><b>Linear Kinematics:</b> Long Jump</a></li>
+			<li><a href="vidlessonusain.php"><b>Linear Kinematics:</b> Sprinting</a></li>
+			<li><a href="vidlessonshot.php"><b>Projectile Motion:</b> Shot Put</a></li>
+			<li><a href="vidlessonstart.php"><b>Linear Kinetics:</b> Race Start</a></li>
+			<li><a href="vidlessonpolevault.php"><b>Work Energy:</b> Pole Vault</a></li>
+			<li><a href="vidlessonhighjump.php"><b>Center of Mass:</b> High Jump</a></li>
+			<li><a href="vidlesson5speeds.php"><b>Angular Kinetics:</b> Running</a></li>
+			<li><a href="vidlessongymnastspin.php"><b>Angular Kinetics:</b> Gymnast</a></li>
+			<li><a href="videolessonresults.php">Video Quiz Results</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown-a dropdown">
+        <button class="button-a dropdown-toggle" type="button" id="dropdownMenuLinks" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Biomech Links</button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+			<li><a href="http://www.asbweb.org/">American Society of Biomechanics</a></li>
+			<li><a href="https://isbweb.org/">International Society of Biomechanics</a></li>
+			<li><a href="https://isbs.org/">International Society of Biomech in Sports</a></li>
+			<li><a href="http://biomch-l.isbweb.org/">Biomechanics Forum</a></li>
+			<li><a href="http://www.jbiomech.com/">Journal of Biomechanics</a></li>
+			<li><a href="http://journals.humankinetics.com/journal/jab">Journal of Applied Biomechanics</a></li>
+			<li><a href="https://isbs.org/about-us/journal">Sports Biomechanics</a></li>
+        </ul>
+      </div>
+	
+	      <div class="dropdown-a dropdown">
+        <button class="button-a dropdown-toggle" type="button" id="dropdownMenuAccount" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Account</button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+			<li><a href="customize.php">Customize</a></li>
+			<li><a href="managecourses.php">Manage Courses</a></li>
+			<li><a href="addta.php">Add TA</a></li>
+			<li><a href="completedproblems.php">Completed Problems</a></li>
+			<li><a href="http://biomechanics.byu.edu/onlinebook/surveyresults.php">Survey Results</a></li>
+			<li><a href="login/logout.php" class="dropdown-toggle" role="button" aria-expanded="false">Sign Out</a></li>
+        </ul>
+      </div>
+	
+	
+
+  <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+

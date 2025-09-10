@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Flow Visual Simulator</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f7f7f7;
+    color: #333; /* Softer text color */
+  }
+  
+  .container {
+    text-align: center;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 800px; /* Centering the content */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+    border-radius: 8px; /* Rounded corners for a modern look */
+    background: #ffffff; /* White background for the content */
+    padding: 20px;
+    margin-bottom: 20px; /* Space before the columns */
+    max-width: 600px;
+  }
+  .slider-container {
+    margin: 20px 0;
+    background: #f9f9f9; /* Light background for slider containers */
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 600px;
+  }
+  .slider-container input[type="range"] {
+    width: calc(100% - 30px); /* Adjusting width to account for padding */
+    margin: 0 15px;
+    max-width: 600px;
+  }
+  #flow-rate-bar {
+    width: 0;
+    height: 20px;
+    background-color: darkred;
+    border-radius: 10px; /* Rounded corners for the flow rate bar */
+    transition: width 0.3s;
+    margin-top: 10px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2); /* Inner shadow for depth */
+    background-image: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.2) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+    max-width: 600px;
+}
+  .columns {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 20px;
+  }
+  .column {
+    flex: 1;
+    padding: 0 20px;
+    margin: 10px;
+    background: #f9f9f9; /* Light background for columns */
+    border-radius: 8px; /* Rounded corners for columns */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow for columns */
+  }
+  .column:not(:last-child) {
+    border-right: none; /* Remove border */
+  }
+  #flow-rate-text {
+    margin-top: 5px;
+    color: #000;
+  }
+  h1 {
+    color: #0056b3; /* A modern, blue hue for the main title */
+    margin-bottom: 0.5em;
+  }
+  h2 {
+    color: #0056b3; /* Same blue hue for subheadings */
+    margin-top: 0;
+  }
+  label {
+    display: block; /* Ensures the label is on its own line */
+    margin-bottom: .5em;
+    color: #555; /* Darker color for the label for better contrast */
+    font-weight: bold;
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Blood Flow Visual Simulator</h1>
+
+  <div class="slider-container">
+    <label for="viscosity">Viscosity (mPa·s):</label>
+    <input type="range" id="viscosity" min="1" max="5" value="3.6" step="0.1">
+    <span id="viscosity-value">3.6</span> mPa·s
+  </div>
+
+  <div class="slider-container">
+    <label for="radius">Artery Radius (mm):</label>
+    <input type="range" id="radius" min="0.5" max="5" value="2.5" step="0.1">
+    <span id="radius-value">2.5</span> mm
+  </div>
+  
+  <div class="output">
+    <div id="flow-rate-bar"></div>
+    <div id="flow-rate-text">Flow rate: 0 ml/s</div> <!-- This element will display the flow rate -->
+  </div>
+
+</div>
+
+<div class="columns">
+  <div class="column">
+    <h2>Viscosity</h2>
+    <p>The viscosity of blood is a measure of its resistance to flow and can be affected by several factors:</p>
+    <ul>
+      <li><strong>Hematocrit Level:</strong> This is the proportion of red blood cells in the blood. A higher hematocrit increases blood viscosity, while a lower hematocrit decreases it.</li>
+      <li><strong>Temperature:</strong> As with many fluids, the viscosity of blood decreases with increasing temperature. So, blood is less viscous at higher temperatures and more viscous at lower temperatures.</li>
+      <li><strong>Protein Concentration:</strong> High levels of certain proteins in the blood, such as fibrinogen, can increase blood viscosity.</li>
+      <li><strong>Blood pH:</strong> Changes in pH can affect the shape and flexibility of red blood cells, which in turn can alter blood viscosity.</li>
+      <li><strong>Shear Rate:</strong> Blood is a non-Newtonian fluid, meaning its viscosity can change with the rate of flow. At lower shear rates (such as in smaller vessels or where flow is sluggish), blood can appear more viscous because red blood cells aggregate, forming a structure that increases resistance to flow.</li>
+      <li><strong>Diseases and Conditions:</strong> Certain medical conditions can affect blood viscosity. For example, polycythemia vera (a condition characterized by an increase in red blood cells) leads to increased blood viscosity, while anemia (a lack of red blood cells) decreases it.</li>
+      <li><strong>Hydration Levels:</strong> Dehydration can lead to hemoconcentration, which increases blood viscosity. Adequate hydration tends to maintain normal blood viscosity.</li>
+      <li><strong>Lipid Levels:</strong> High levels of cholesterol and triglycerides can increase blood viscosity.</li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2>Radius</h2>
+    <p>The radius of an artery can change a few percentage points in response to various physiological and environmental factors. Here are the primary contributors to the dilation (increase in radius) or constriction (decrease in radius) of arteries:</p>
+    <ul>
+      <li><strong>Endothelial Function:</strong> The endothelium is the inner lining of blood vessels and is responsible for producing nitric oxide (NO), a potent vasodilator that causes arteries to widen. Exercise, especially aerobic exercise, enhances endothelial function and NO production.</li>
+      <li><strong>Temperature:</strong> Both external and internal temperatures can influence arterial diameter. When body temperature rises, as with warming up for exercise or exposure to a warm environment, arteries near the skin surface dilate to release heat. Conversely, cold causes vasoconstriction to preserve body heat.</li>
+      <li><strong>Autonomic Nervous System:</strong> The sympathetic and parasympathetic branches of the autonomic nervous system can cause vasoconstriction or vasodilation, respectively. Stress, excitement, or danger can trigger the sympathetic system, causing vasoconstriction, while relaxation can trigger the parasympathetic system, leading to vasodilation.</li>
+      <li><strong>Hormones:</strong> Hormones such as adrenaline (epinephrine) can cause vasoconstriction, whereas others like atrial natriuretic peptide (ANP) can cause vasodilation.</li>
+      <li><strong>Physical Activity:</strong> During exercise, the demand for oxygen and nutrients in muscle tissue increases, leading to vasodilation to enhance blood flow. This is also mediated by local factors such as the build-up of carbon dioxide and lactic acid.</li>
+      <li><strong>Diet and Hydration:</strong> Certain dietary components, like high salt intake, can lead to vasoconstriction, while others, such as those found in fruits and vegetables or supplements like L-arginine, can lead to vasodilation. Adequate hydration is also necessary for maintaining normal arterial function.</li>
+      <li><strong>Medications:</strong> Some medications, including antihypertensives like ACE inhibitors or calcium channel blockers, are designed to cause vasodilation. Others, like some decongestants, can cause vasoconstriction.</li>
+      <li><strong>Disease States:</strong> Various diseases can affect arterial diameter. For example, atherosclerosis can lead to permanent narrowing of arteries, while inflammation can cause temporary changes in diameter.</li>
+      <li><strong>Shear Stress:</strong> This is a mechanical force caused by the drag of blood flow on the endothelial surface. Increased shear stress, as seen during exercise, can cause vasodilation.</li>
+      <li><strong>Altitude:</strong> Higher altitudes can lead to vasoconstriction due to lower oxygen levels, which can cause the body to conserve oxygen for vital organs.</li>
+      <li><strong>Alcohol and Caffeine:</strong> Alcohol can cause vasodilation, while caffeine can have a vasoconstrictive effect, although responses can vary among individuals.</li>
+      <li><strong>Age and Genetics:</strong> Age can affect arterial flexibility, and genetics can predispose individuals to different levels of vascular responsiveness.</li>
+    </ul>
+  </div>
+  
+  <div class="column">
+    <h2>Changes in Path</h2>
+    <p>Many factors alter blood flow velocity since arteries are not constant cylindars including at least the following:</p>
+    <ul>
+        <li><strong>Vessel Branching and Blood Flow Distribution:</strong> As arteries bifurcate or branch, the distribution of blood flow can be affected by the geometry of the branches, the difference in pressure, and the resistance each branch offers. This is known as flow division and can be analyzed using principles like Murray's law, which describes the optimal diameters of the branches to minimize work.</p>
+        <li><strong>Blood Velocity Changes:</strong> As blood moves from larger arteries to smaller arterioles and eventually capillaries, the velocity of blood flow changes due to the cumulative cross-sectional area increasing. Blood velocity typically decreases in the capillaries to allow time for gas and nutrient exchange.</p>
+        <li><strong>Pulsatile Flow:</strong> Blood flow in arteries is pulsatile due to the pumping action of the heart, and this pulsatility can have significant effects at bifurcations, potentially leading to complex flow patterns and even turbulence in some cases, especially if the geometry of the bifurcation leads to flow separation.</p>
+        <li><strong>Blood Cell Dispersion and Margination:</strong> Near bifurcations or in smaller vessels, red blood cells can become more dispersed, and white blood cells can marginate (move to the sides of the vessels), affecting the local viscosity and flow characteristics.</p>
+        <li><strong>Vascular Compliance:</strong> The ability of blood vessels to expand and contract with each pulse of blood (compliance) can be affected by various factors, including disease states. Compliance decreases with atherosclerosis, leading to increased pulse pressure and altered flow dynamics.</p>
+        <li><strong>Local Autoregulation:</strong> Tissues can regulate their own blood supply through mechanisms such as myogenic response, where vascular smooth muscle contracts or relaxes in response to changes in blood pressure, and through metabolic control, where substances like CO2, H+, K+, and adenosine produced by active tissues cause local vasodilation.</p>
+        <li><strong>Endothelial Dynamics:</strong> The endothelial cells can respond to various chemical signals and shear stress to produce vasoactive substances like nitric oxide for vasodilation and endothelin for vasoconstriction.</p>
+        <li><strong>Phase Separation:</strong> In bifurcating vessels, blood cells and plasma can separate into different branches to varying degrees, a phenomenon known as phase separation, which can affect the hematocrit levels in each branch.</p>
+        <li><strong>Starling Forces in Capillaries:</strong> The balance of hydrostatic and oncotic pressures (Starling forces) governs the exchange of water and solutes across the capillary walls.</p>
+        <li><strong>Microcirculatory Network:</strong> The arrangement and density of capillaries form a network that can adapt to changing demands, and local shunts can open or close to regulate blood flow to different areas.</p>
+        <li><strong>Blood Rheology in Microvessels:</strong> The non-Newtonian nature of blood becomes particularly pronounced in smaller vessels. Factors like the Fahraeus–Lindqvist effect, where apparent viscosity decreases in small diameter vessels, and the Fahraeus effect, where hematocrit levels fall in microvessels, become relevant.</p>
+        <li><strong>Capillary Recruitment:</strong> During increased metabolic activity, such as exercise, more capillaries open up (recruitment) to increase the surface area for exchange.</p>
+    </ul>
+</div>
+  
+</div>
+
+<script>
+    const maxFlowRateWidth = 600; // Maximum width of the flow rate bar in pixels
+    
+    // This function will calculate and update the flow rate
+    function calculateFlowRate() {
+      const viscosity = document.getElementById('viscosity').value;
+      const radius = document.getElementById('radius').value;
+    
+      // Using a simplified relation where flow rate is proportional to r^4 / viscosity
+      // This is not the actual flow rate but a representation for the visual effect
+      const flowRate = Math.pow(radius, 4) / viscosity;
+      const normalizedFlowRate = flowRate / Math.pow(5, 4); // Normalize based on max radius
+      const flowRateWidth = normalizedFlowRate * maxFlowRateWidth;
+      let flowInMlPerSec = normalizedFlowRate * 100; // Arbitrarily scale to get ml/s
+    
+      // Check if the flow rate is very low and adjust the text accordingly
+      let flowRateText = flowInMlPerSec.toFixed(2);
+      if (flowInMlPerSec < 0.01) {
+        flowRateText = "<0.01";
+      }
+    
+      document.getElementById('flow-rate-bar').style.width = `${flowRateWidth}px`;
+      document.getElementById('flow-rate-text').textContent = `Flow rate: ${flowRateText} ml/s`;
+    }
+    
+    // Event listener for the viscosity slider
+    document.getElementById('viscosity').addEventListener('input', function() {
+      document.getElementById('viscosity-value').textContent = this.value;
+      calculateFlowRate();
+    });
+    
+    // Event listener for the radius slider
+    document.getElementById('radius').addEventListener('input', function() {
+      document.getElementById('radius-value').textContent = this.value;
+      calculateFlowRate();
+    });
+    
+    // Initial calculation to set the flow rate when the page loads
+    calculateFlowRate();
+    </script>
+    
+</body>
+</html>

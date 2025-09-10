@@ -1,0 +1,76 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 1200px;
+    margin: 8px;
+}
+
+.charts-row {
+    display: flex;
+    justify-content: space-around; /* Distributes space around items */
+    align-items: center; /* Aligns items vertically in the center */
+    flex-wrap: wrap; /* Allows items to wrap to next line on smaller screens */
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.chart-container {
+    position: relative; /* This creates a new stacking context */
+    width: 600px;
+    height: 300px; /* Example height, adjust as needed */
+    margin: 0 auto;
+}
+
+.chart-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.overlay-canvas {
+    z-index: 1; /* Higher z-index to ensure it's above the chart canvas */
+    pointer-events: none;
+}
+
+.chart-container canvas {
+    width: 100%; /* Full width of the container */
+    height: 100%; /* Full height of the container */
+}
+
+.video-row {
+    width: 1200px;
+    margin-top: 0px;
+}
+
+.video-controls {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.video-controls button {
+    background-color: #007bff; /* Bootstrap primary color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.video-controls button:hover {
+    background-color: #0056b3; /* Darker shade for hover */
+}
+
+.overlay-canvas {
+    pointer-events: none; /* Correct for overlay canvas */
+}
+
+.video-controls button {
+    pointer-events: auto; /* Ensure buttons can be clicked */
+}

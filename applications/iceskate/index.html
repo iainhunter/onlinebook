@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ice Skating</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="video-container">
+      <video id="videoPlayer" src="hamill.mp4"></video>
+      <div id="controls">
+        <button id="playPauseButton">Play</button>
+        <button id="stepBackwardButton"><<</button>
+        <button id="stepForwardButton">>></button>
+      </div>
+		<input type="range" id="scrubber" min="0" value="0" step="0.01">
+      <div id="timecode">0.00</div>
+    </div>
+    <div class="content-container">
+      
+      <div class="input-container">
+        <label for="timeInput1">Time for four rotations beginning at 1.02s:</label>
+        <input type="text" class="timeInput" id="timeInput1" value=""><br>
+        <label for="timeInput2">Time for four rotations beginning at 9.82s:</label>
+        <input type="text" class="timeInput" id="timeInput2" value=""><br>
+        <label for="timeInput3">Time for four rotations beginning at 11.76s:</label>
+        <input type="text" class="timeInput" id="timeInput3" value="">
+      </div>
+      <table>
+        <tr>
+          <th>Spin</th>
+          <th>Angular Vel (rad/s)</th>
+          <th>Angular Vel (deg/s)</th>
+          <th>Angular Momentum (kgm<sup>2</sup>/s)</th>
+          <th>Angular Inertia (kgm<sup>2</sup>)</th>
+          <th>Mass (kg)</th>
+          <th>Radius of Gyration (m)</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td class="angularVelocityInput" id="angularVelRad1"></td>
+          <td class="angularVelocityInput" id="angularVelocity1"></td>
+          <td class="angularMomentumInput" id="angularMomentum1"></td>
+          <td class="angularInertiaInput" id="angularInertia1"></td>
+          <td class="massInput" id="mass1"></td>
+          <td class="radiusInput" id="radiusOfGyration1"></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="angularVelocityInput" id="angularVelRad2"></td>
+          <td class="angularVelocityInput" id="angularVelocity2"></td>
+          <td class="angularMomentumInput" id="angularMomentum2"></td>
+          <td class="angularInertiaInput" id="angularInertia2"></td>
+          <td class="massInput" id="mass2"></td>
+          <td class="radiusInput" id="radiusOfGyration2"></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="angularVelocityInput" id="angularVelRad3"></td>
+          <td class="angularVelocityInput" id="angularVelocity3"></td>
+          <td class="angularMomentumInput" id="angularMomentum3"></td>
+          <td class="angularInertiaInput" id="angularInertia3"></td>
+          <td class="massInput" id="mass3"></td>
+          <td class="radiusInput" id="radiusOfGyration3"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

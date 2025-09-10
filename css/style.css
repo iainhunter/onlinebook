@@ -1,0 +1,152 @@
+
+body {
+	color: #D8F2F0;
+	background-color: #194759;
+	text-align: left;
+	font-family: 'Helvetica', sans-serif;
+ 	margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.HeaderTitle {
+	color: #194759;
+	font-size: 52px;
+	margin: 17px;
+	font-family: 'Roboto', sans-serif;
+	font-weight: bold;
+}
+
+h3 { margin: 5px;}
+
+/* Style the header */
+.header {
+  max-width: 1290px;
+  min-height: 200px;
+  grid-area: header;
+  background-color: #111111;
+  color: #194759;
+  grid-gap: 0px;
+  padding: 0px;
+  text-align: left;
+  font-size: 28px;
+}
+
+/* The grid container */
+.grid-container {
+  display: grid;
+  padding: 10px;
+  outline: 10px;
+  border: #FF0004;
+  grid-template-areas:
+  'header header'
+  'left right'
+ }
+
+
+.left,
+.right,
+.middle{
+  padding: 10px;
+}
+
+/* Style the left column */
+.left {
+  max-width: 947px;
+  grid-area: left;
+  background-color: #194759;
+  color: #D8F2F0;
+  font-size: 18px;
+}
+
+/* Style the right column */
+.right {
+  max-width: 250px;
+  grid-area: right;
+  background-color: #ffffff;
+  font-size: 18px;
+}
+
+
+
+/*  Glossary  */
+.definition_box {
+    display: none;
+    position: absolute;
+    padding: 5px 15px;
+    width: 250px;
+    background-color: GhostWhite;
+    border: thin solid black;
+    text-align: left;
+    font-size: 14px;
+}
+
+.definition_box_close {
+    position: relative;
+    left: 10px;
+    float: right;
+    width: 17px;
+    height: 17px;
+    background-image: url('../close_button.gif');
+    cursor: pointer;
+}
+
+.Definitions {
+	float: none;
+	font-style: normal;
+	line-height: normal;
+	font-weight: bold;
+	font-variant: normal;
+	text-transform: none;
+    font-size: 1.1em;
+	color: #194759;
+	text-decoration: none;
+}
+
+/*  Equation Rollover  */
+.eqthumbnail{
+position: relative;
+z-index: 0;
+}
+
+.eqthumbnail:hover{
+background-color: transparent;
+z-index: 50;
+}
+
+.eqthumbnail span{ /*CSS for enlarged image*/
+position: absolute;
+background-color: #D8F2F0;
+padding: 3px;
+left: -1000px;
+border: 1px gray;
+visibility: hidden;
+color: black;
+text-decoration: none;
+}
+
+.eqthumbnail span img{ /*CSS for enlarged image*/
+border-width: 0;
+padding: 3px;
+}
+
+.eqthumbnail:hover span{ /*CSS for enlarged image on hover*/
+visibility: visible;
+top: 0;
+left: 60px; /*position where enlarged image should offset horizontally */
+
+}
+
+h1,h2 {
+    margin:0;
+    padding:4px;
+    font:bold 1.5em verdana;
+    border-bottom:1px solid #000;
+}
+
+code {
+    font-size:1.2em;
+    color:#069;
+}

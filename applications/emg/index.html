@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMG Biceps Curl</title>
+
+</head>
+<body>
+
+    <div class="instruction-box">
+		<h2>Biceps Curl Muscle Activity</h2>
+		These charts show elbow angle (0 deg represents a straight arm) and muscle activity as a percentage of a maximum isometric action.
+	</div>
+
+    <div class="chart-container">
+        <h2>10lb Dumbbell Curl</h2>
+        <canvas id="curl10Chart"></canvas>
+    </div>
+    <div class="chart-container">
+        <h2>20 lb Dumbbell Curl</h2>
+        <canvas id="curl20Chart"></canvas>
+    </div>
+
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Your custom script -->
+    <script src="script.js"></script>
+</body>
+</html>

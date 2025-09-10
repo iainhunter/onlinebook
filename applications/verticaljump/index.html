@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head>
+    <title>Jump landing</title>
+    <link rel="stylesheet" href="style.css">
+	
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	
+</head>
+<body>
+
+	<div class="instruction-box">
+		<h2>Landing from a jump</h2>
+		Instructions: Click on the hip throughout the jump.  It may be helpful to zoom in with CTRL or Command +.
+	</div>
+
+	<div class="grid-container">
+		<div class="imagepanel">
+			<div id="image-container">
+				<img src="" alt="Current Image" id="current-image">
+			</div>
+		</div>
+		<div class="div1">
+			<div class="controls">
+				<div class="control-group">
+					<button onclick="clearEndCoordinates()">Hip Height (m)</button><br>
+					<textarea id="coordinates-end" readonly></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="div2">
+			<div class="output-group">
+				<label for="txtvelocity">Vertical Velocity (m/s)</label>
+				<textarea id="txtvelocity" readonly></textarea>
+        	</div>
+        </div>
+		<div class="div3">
+			<div class="output-group">
+				<label for="txtaccel">Vertical Acceleration (m/s<sup>2</sup>)</label>
+				<textarea id="txtaccel" readonly></textarea>
+        	</div>
+        </div>
+		<div class="div5">
+  <canvas id="chart"></canvas>
+</div>
+
+	</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

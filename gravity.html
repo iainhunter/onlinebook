@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+	<meta name="google" content="notranslate">
+	<meta http-equiv="Content-Language" content="en">
+	
+	<link href="css/style.css" rel="stylesheet" type="text/css" />
+    <link href="css/booklayout.css" rel="stylesheet" type="text/css" />
+	
+    <title>Gravity and Atmosphere</title>
+    <style>
+
+.item1 { grid-area: main; }
+.item2 { grid-area: leftLocation; width: 298px; text-align: right;}
+.item3 { grid-area: rightLocation; width: 298px; text-align: left;}
+.item4 { grid-area: leftLatitude;  width: 298px; text-align: right;}
+.item5 { grid-area: rightLatitude; width: 298px; text-align: left;}
+.item6 { grid-area: leftLongitude; width: 298px; text-align: right; }
+.item7 { grid-area: rightLongitude; width: 298px; text-align: left;}
+.item8 { grid-area: leftElevation;  width: 298px; text-align: right;}
+.item9 { grid-area: rightElevation; width: 298px; text-align: left;}
+.item10 { grid-area: leftGravity;  width: 298px; text-align: right;}
+.item11 { grid-area: rightGravity; width: 298px; text-align: left;}
+.item12 { grid-area: leftTemp;  width: 298px; text-align: right;}
+.item13 { grid-area: rightTemp; width: 298px; text-align: left;}
+.item14 { grid-area: leftPressure;  width: 298px; text-align: right;}
+.item15 { grid-area: rightPressure; width: 298px; text-align: left;}
+.item16 { grid-area: leftHumidity;  width: 298px; text-align: right;}
+.item17 { grid-area: rightHumidity; width: 298px; text-align: left;}
+.item18 { grid-area: leftDensity;  width: 298px; text-align: right;}
+.item19 { grid-area: rightDensity; width: 298px; text-align: left;}
+.item20 { grid-area: leftWind;  width: 298px; text-align: right;}
+.item21 { grid-area: rightWind; width: 298px; text-align: left;}
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    'main main'
+    'leftLocation rightLocation'
+    'leftLatitude rightLatitude'
+	'leftLongitude rightLongitude'
+	'leftElevation rightElevation'
+	'leftGravity rightGravity'
+	'leftTemp rightTemp'
+	'leftPressure rightPressure'
+	'leftHumidity rightHumidity'
+	'leftDensity rightDensity'
+	'leftWind rightWind'
+;
+  width: 600px;
+  grid-gap: 2px;
+  background-color: #0F2D40;
+  padding: 2px;
+}
+.grid-container > div {
+  background-color: #D8F2F0;
+  padding: 0px 0;
+  font-size: 18px;
+}
+
+	
+        /* Always set the map height explicitly to define the size of the div
+       * element that contains the map. */
+
+        #map {
+            height: 400px;
+            width: 600px;
+        }
+
+        }
+
+        /* Optional: Makes the sample page fill the window. */
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #description {
+            font-family: Roboto;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        #infowindow-content .title {
+            font-weight: bold;
+        }
+
+        #infowindow-content {
+            display: none;
+        }
+
+        #map #infowindow-content {
+            display: inline;
+        }
+
+        .pac-card {
+            margin: 10px 10px 0 0;
+            border-radius: 2px 0 0 2px;
+            box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            background-color: #fff;
+            font-family: Roboto;
+        }
+
+        #pac-container {
+            padding-bottom: 12px;
+            margin-right: 12px;
+        }
+
+        .pac-controls {
+            display: inline-block;
+            padding: 5px 11px;
+        }
+
+        .pac-controls label {
+            font-family: Roboto;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        #pac-input {
+            background-color: #fff;
+            font-family: Roboto;
+            font-size: 15px;
+            font-weight: 300;
+            margin-left: 12px;
+            padding: 0 11px 0 13px;
+            text-overflow: ellipsis;
+            width: 400px;
+        }
+
+        #pac-input:focus {
+            border-color: #4d90fe;
+        }
+
+        #title {
+            color: #fff;
+            background-color: #4d90fe;
+            font-size: 25px;
+            font-weight: 500;
+            padding: 6px 12px;
+        }
+
+        #target {
+            width: 345px;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+
+</head>
+
+<body>
+    <input id="pac-input" class="controls" type="text" placeholder="Search Box">
+    <div class="grid-container">
+		<div class="item1" align="left"><div id="map"></div>
+		Search for a starting area. Click on the map to a specific location you would like information for.</div>
+		<div class="item2">Location:&nbsp;</div>
+		<div class="item3"><label id="lblLocation"></label></div>
+		<div class="item4">Latitude (deg):&nbsp;</div>
+		<div class="item5"><label id="lblLatitude"></label></div>
+		<div class="item6">Longitude (deg):&nbsp;</div>
+		<div class="item7"><label id="lblLongitude"></label></div>
+		<div class="item8">Elevation (m):&nbsp;</div>
+		<div class="item9"><label id="lblElevation"></label></div>
+		<div class="item10">Gravity (m/s<sup>2</sup>):&nbsp;</div>
+		<div class="item11"><label id="lblGravity"></label></div>
+		<div class="item12">Current Temperature (deg C):&nbsp;</div>
+		<div class="item13"><label id="lblTemp"></label></div>
+		<div class="item14">Current Pressure (kPa):&nbsp;</div>
+		<div class="item15"><label id="lblPressure"></label></div>
+		<div class="item16">Current Humidity (%):&nbsp;</div>
+		<div class="item17"><label id="lblHumidity"></label></div>
+		<div class="item18">Current Air Density (kg/m<sup>3</sup>):&nbsp;</div>
+		<div class="item19"><label id="lblDensity"></label></div>
+		<div class="item20">Current Wind (m/s):&nbsp;</div>
+		<div class="item21"><label id="lblWind"></label></div>
+	</div>
+
+
+    <script>
+        function initAutocomplete() {
+            var map = new google.maps.Map(document.getElementById('map'), {
+                center: {
+                    lat: 51.5074,
+                    lng: 0
+                },
+                zoom: 13,
+                mapTypeId: 'satellite'
+            });
+
+            // Create the search box and link it to the UI element.
+            var input = document.getElementById('pac-input');
+            var searchBox = new google.maps.places.SearchBox(input);
+            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+            // Bias the SearchBox results towards current map's viewport.
+            map.addListener('bounds_changed', function() {
+                searchBox.setBounds(map.getBounds());
+            });
+
+            //Create elevation request
+            var elevator = new google.maps.ElevationService;
+            map.addListener('click', function(event) {
+                displayLocationElevation(event.latLng, elevator, event.latLng.lat(), event.latLng.lng());
+            });
+
+
+            var markers = [];
+            // Listen for the event fired when the user selects a prediction and retrieve
+            // more details for that place.
+            searchBox.addListener('places_changed', function() {
+                var places = searchBox.getPlaces();
+
+                if (places.length == 0) {
+                    return;
+                }
+
+                // Clear out the old markers.
+                markers.forEach(function(marker) {
+                    marker.setMap(null);
+                });
+                markers = [];
+
+                // For each place, get the icon, name and location.
+                var bounds = new google.maps.LatLngBounds();
+                places.forEach(function(place) {
+                    if (!place.geometry) {
+                        console.log("Returned place contains no geometry");
+                        return;
+                    }
+                    /* var icon = {
+                        url: place.icon,
+                        size: new google.maps.Size(71, 71),
+                        origin: new google.maps.Point(0, 0),
+                        anchor: new google.maps.Point(17, 34),
+                        scaledSize: new google.maps.Size(25, 25)
+                    };
+
+                    // Create a marker for each place.
+                    markers.push(new google.maps.Marker({
+                        map: map,
+                        icon: icon,
+                        title: place.name,
+                        position: place.geometry.location
+                    }));
+*/ 
+                    if (place.geometry.viewport) {
+                        // Only geocodes have viewport.
+                        bounds.union(place.geometry.viewport);
+                    } else {
+                        bounds.extend(place.geometry.location);
+                    }
+                });
+                map.fitBounds(bounds);
+
+            });
+
+        }
+
+        function displayLocationElevation(location, elevator, valLat, valLong) {
+            // Initiate the location request
+            elevator.getElevationForLocations({
+                'locations': [location]
+            }, function(results, status) {
+                if (status === 'OK') {
+                    // Retrieve the first result
+                    if (results[0]) {
+                        var lblElevation = document.getElementById("lblElevation");
+                        lblElevation.textContent = Math.round(results[0].elevation);
+						
+                        var lblLatitude = document.getElementById("lblLatitude");
+                        lblLatitude.textContent = Math.round(valLat * 1000) / 1000;
+
+                        var lblLongitude = document.getElementById("lblLongitude");
+                        lblLongitude.textContent = Math.round(valLong * 1000) / 1000;
+
+                        var lblGravity = document.getElementById("lblGravity");
+                        var gravity = -(978032 * (1 + 0.0053 * Math.pow(Math.sin(valLat / 57.3), 2) - 0.000024 * Math.pow((Math.sin(valLat / 57.3)), 4)) - .3086 * results[0].elevation) / 100000;
+                        lblGravity.textContent = Math.round(gravity * 1000) / 1000;
+                        getWeather(valLat, valLong, results[0].elevation)
+                    } else {
+                    }
+                } else {
+
+                }
+            });
+
+            function getWeather(valLat, valLong, elev) {
+                $.getJSON("https://api.openweathermap.org/data/2.5/weather?lat=" + valLat + "&lon=" + valLong + "&APPID=8a6e2670b675ba3c4c3e772443112f9a", function(json) {
+                    console.log(JSON.stringify(json));
+					document.getElementById("lblLocation").innerHTML = json.name;
+					document.getElementById("lblTemp").innerHTML = Math.round((json.main.temp - 273.15)*10)/10;
+					document.getElementById("lblPressure").innerHTML = json.main.pressure;
+                	document.getElementById("lblHumidity").innerHTML = json.main.humidity;
+					var pressure = 103.725 * (101325 * Math.pow(1 - 0.0000225577 * elev, 5.25588));
+					var density = Math.round((pressure / (28705.8 * (json.main.temp))) * 1000) / 1000;
+					document.getElementById("lblDensity").innerHTML = density;
+					document.getElementById("lblWind").innerHTML = json.wind.speed;
+                });
+            }
+
+        }
+    </script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD0ZXs3OmJlpX-qUkElt0N216rR_KiSbA8&libraries=places&callback=initAutocomplete" async defer></script>
+
+</body>
+
+</html>

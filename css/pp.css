@@ -1,0 +1,134 @@
+		.problem {
+			z-index: 1;
+			position: absolute;
+			width: 300px;
+			height: 400px;
+			left: 0px;
+			background: rgba(0, 0, 0, 0.2);
+			vertical-align: top;
+			padding: 0px;
+		}
+		.knownvalues {
+			z-index: 0;
+			position: absolute;
+			width: 300px;
+			height: 400px;
+			left: 300px;
+			background: rgba(0, 0, 0, 0.1);
+			vertical-align: top;
+			padding: 0px;
+		}
+		.equations {
+			z-index: 0;
+			position: absolute;
+			width: 300px;
+			height: 400px;
+			left: 600px;
+			background: rgba(0, 0, 0, 0.01);
+			vertical-align: top;
+			padding: 0px;
+		}
+		.results {
+			z-index: 0;
+			position: absolute;
+			width: 900px;
+			height: 200px;
+			left: 0px;
+			top: 400px;
+			background: #ffffff;
+			vertical-align: top;
+			padding: 0px;
+		}
+
+		#known {
+			top: 0px; 
+			vertical-align: top;
+		}
+		#container {
+		  width: 900px;
+		  height: 600px;
+		  position: absolute;
+		  background: #CCCCCC;
+			z-index: 0;
+		}
+		#valWeight {
+		  position: absolute;
+		  font-weight: bold;
+		  z-index: 10;
+		}
+		#valCoef {
+		  position: absolute;
+		  font-weight: bold;
+		  z-index: 10;
+		}	
+		#valFriction {
+		  position: absolute;
+		  font-weight: bold;
+		  z-index: 10;
+		}	
+
+ @keyframes rotate {
+    0% { 
+        -moz-transform: rotate(0deg);
+        -webkit-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+
+    100% {
+        -moz-transform: rotate(15deg);
+        -webkit-transform: rotate(15deg);
+        -o-transform: rotate(15deg);
+        -ms-transform: rotate(15deg);
+        transform: rotate(15deg);
+    }
+}
+
+ @keyframes scale {
+    0% { 
+        -moz-transform: scale(2);
+        -webkit-transform: scale(2);
+        -o-transform: scale(2);
+        -ms-transform: scale(2);
+        transform: scale(2);
+    }
+
+    100% {
+        -moz-transform: scale(1);
+        -webkit-transform: scale(1);
+        -o-transform: scale(1);
+        -ms-transform: scale(1);
+        transform: scale(1);
+    }
+}
+
+@keyframes example {
+    0% { 
+        -moz-transform: rotate(0deg);
+        -webkit-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+
+    100% {
+        -moz-transform: rotate(15deg);
+        -webkit-transform: rotate(15deg);
+        -o-transform: rotate(15deg);
+        -ms-transform: rotate(15deg);
+        transform: rotate(15deg);
+    }
+}
+
+.origFlashCoef {
+	display:inline-block;
+  transition: transform 1s;
+}
+
+.origFlashCoef:hover {
+  transform: scale(1.2);
+}
+
+
+

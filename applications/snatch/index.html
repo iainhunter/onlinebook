@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head>
+	<title>Mechanical Energy in the Snatch</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+	<div class="instruction-box">
+		<h2>Mechanical Energy in the Snatch</h2>
+		<strong>Instructions:</strong> Click on the end of the barbell on the left image throughout the motion.  Be as accuarate as possible since accurate measures of kinetic energy are very sensitive to mistakes in locations of the bar since they are based upon velocity.  When you have finished digitizing, all the data will be smoothed with a filter, copied to the clipboard, and plotted below the images.
+	</div>
+	
+	<div class="grid-container">
+		<div class="imagepanel">
+			<div id="image-container">
+				<img src="" alt="Current Image" id="current-image">
+			</div>
+		</div>
+		<div id="trajectory-panel">
+			<div id="trajectory-container">
+				<img src="" alt="Trajectory Image" id="trajectory-image">
+				<canvas id="trajectory-canvas" width="500" height="1024" style="left: 1px; position: absolute"></canvas>
+			</div>
+		</div>
+		<div class="div1">
+			<div class="control-group">
+				<label for="coordinates-end">Hip Location (m)</label>
+				<textarea id="coordinates-end" readonly></textarea>
+			</div>
+		</div>
+		<div class="div2">
+			<div class="control-group">
+				<label for="kinetic-energy">Kinetic Energy (J)</label>
+				<textarea id="kinetic-energy" readonly></textarea>
+			</div>
+		</div>
+		<div class="div3">
+			<div class="control-group">
+				<label for="gravitational-energy">Gravitational Energy (J)</label>
+				<textarea id="gravitational-energy" readonly></textarea>
+			</div>
+		</div>
+		<div class="div4">
+			<div class="control-group">
+				<label for="total-energy">Total Energy (J)</label>
+				<textarea id="total-energy" readonly></textarea>
+			</div>
+		</div>
+		<div class="div5">
+  			<canvas id="chart"></canvas>
+		</div>
+	</div>
+	<script src="script.js"></script>
+</body>
+</html>

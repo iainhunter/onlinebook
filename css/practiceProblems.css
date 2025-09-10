@@ -1,0 +1,254 @@
+.practiceProblem body {
+margin: 0;
+padding: 0;
+font-family: Arial;
+text-align: left;
+vertical-align: middle;
+background-color: #ffffff;
+}
+/* COMPATIBILITY W/OLD IE<9 */
+#ie {
+background-color: #ffffff;
+}
+/* HELP BUTTON CONTROL TO OPEN INSTRUCTION */
+.practiceProblem div.help {
+float:center;
+margin: 0px 0px 0px 0px;
+padding-bottom:2px;
+width:120px;
+height:20px;
+color: #D8F2F0;
+font-size: 15px;
+font-weight:bold;
+text-indent:8px;
+background-color: #0F2D40;
+cursor: pointer;
+cursor: hand;
+}
+/* MAIN DIV CONTAINING ALL CONTENTS EXCEPT FOR NAV BUTTONS */
+.practiceProblem div.main {
+	padding: 10px;
+	width: 220px;
+	-moz-box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	-webkit-box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	background-color: #3E8C84;
+}
+.practiceProblem .panel {
+margin-top:5px;
+background:#3E8C84;
+color:#ffffff;
+padding: 10px;
+display:block;
+}
+/* make rounded corners */
+.practiceProblem .main, .practiceProblem .help, .practiceProblem .panel, .practiceProblem .inf {
+-moz-border-radius: 0px;
+-webkit-border-radius: 0px;
+border-radius: 0px;
+}
+/*Random Numbers */
+.practiceProblem input {
+	margin: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+	border: 1px solid #296B73;
+	font-family: Arial;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+	height: 20px;
+	width: 50px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+/* Answer Box */
+.practiceProblem .answerBox {
+	margin: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+	border: 2px solid #296B73;
+	font-family: Arial;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+	height: 35px;
+	width: 65px;
+	text-align: center;
+	vertical-align: middle;
+	background-color: #c0c0c0;
+}
+/* Buttons */
+.practiceProblem button {
+	margin: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+	border: 2px solid #296B73;
+	font-family: Arial;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+	height: 45px;
+	width: 90px;
+	text-align: center;
+	vertical-align: middle;
+}
+/* Static Text*/
+.practiceProblem .problemText{
+	color: #ffffff;
+	font-size: 16px;
+	line-height: 130%;
+	background: #3E8C84;
+}
+/*Solve and New Button*/
+.practiceProblem button {
+cursor: pointer;
+cursor: hand;
+color: #dadada;
+font-size: 16px;
+font-weight:bold;
+line-height:100%;
+background:#404040;
+background: -moz-linear-gradient(top, #dadada, #505050 28px, #303030 28px, #202020);
+background: -webkit-gradient(linear, left top, left bottom, from(#bbbbbb), color-stop(0.5, #404040), color-stop(0.5, #303030), to(#202020));
+}
+.practiceProblem button:hover {
+border-color: #707070;
+}
+.practiceProblem button:active {
+	background: -moz-linear-gradient(top, #505050, #202020 28px, #303030 28px, #909090);
+}
+
+/*Clear button*/
+.practiceProblem .buttonClr {
+cursor: pointer;
+cursor: hand;
+color: #D8F2F0;
+font-size: 14px;
+font-weight:normal;
+height: 25px;
+width: 25px;
+background:#194759;
+-moz-border-radius: 0px;
+-webkit-border-radius: 0px;
+border-radius: 0px;
+border: 0px solid black;
+box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+}
+.practiceProblem .buttonClr:hover {
+color: #194759;
+background:#D8F2F0;
+box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+}
+.practiceProblem .buttonClr:active {
+color: #D8F2F0;
+background:#3E8C84;
+box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+}
+
+/*Solved Box*/
+.practiceProblem .solvedBox {
+cursor: pointer;
+cursor: hand;
+color: #000000;
+font-size: 14px;
+font-weight: normal;
+height: 26px;
+width: 130px;
+background:#dddddd;
+-moz-border-radius: 0px;
+-webkit-border-radius: 0px;
+border-radius: 0px;
+border: 0px solid black;
+box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+}
+
+/*Random Number*/
+.practiceProblem input {
+font-size: 16px;
+font-weight:bold;
+color: #000000;
+height: 30;
+width: 70;
+xheight: 40;
+}
+/* Extra Help */
+div.inf {
+	float: left;
+	margin: 0px 0px 0px 0px;
+	padding-bottom: 0px;
+	width: 110px;
+	height: 20px;
+	color: #D8F2F0;
+	font-size: 15px;
+	font-weight: bold;
+	text-indent: 0px;
+	text-align: center;
+	background-color: #0F2D40;
+	cursor: pointer;
+	cursor: hand;
+}
+/********* ARTICLE *********/
+.practiceProblem .article p, .practiceProblem .article a, .practiceProblem .article li, .practiceProblem .article ol {
+margin:0px;
+margin-top:2px;
+margin-bottom:2px;
+text-align:left;
+font-size: 12pt;
+color: #0F2D40;
+background-color: #D8F2F0;
+font-family: Times New Roman;
+}
+.practiceProblem ul {
+margin:0px;
+margin-top:10px;
+margin-bottom:10px;
+list-style-type:none;
+padding-left:0px
+}
+
+
+/*******************************************************************************************************************/
+/*  Concept Quiz Layout  */
+
+.cqProblem body {
+margin: 0;
+padding: 0;
+color: #D8F2F0;
+font-family: Arial;
+text-align: left;
+vertical-align: middle;
+background-color: #194759;
+}
+/* COMPATIBILITY W/OLD IE<9 */
+#ie {
+background-color: #ffffff;
+}
+
+/* MAIN DIV CONTAINING ALL CONTENTS EXCEPT FOR NAV BUTTONS */
+.cqProblem div.main {
+	padding: 10px;
+	width: 220px;
+	color: #D8F2F0;
+	-moz-box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	-webkit-box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+	background-color: #194759;
+}
+.cqProblem .panel {
+margin-top:5px;
+background:#194759;
+color:#D8F2F0;
+padding: 10px;
+display:block;
+}
+/* make rounded corners */
+.cqProblem .main, .cqProblem .help, .cqProblem .panel, .cqProblem .inf {
+-moz-border-radius: 10px;
+-webkit-border-radius: 10px;
+border-radius: 10px;
+}
+
+/*************************************************/

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Electromyography</title>
+
+    <link href="css/glossary.css" rel="stylesheet" type="text/css" />
+    <link href="css/dictionary.css" rel="stylesheet" type="text/css" />
+    <link href="css/practiceProblems.css" rel="stylesheet" type="text/css" />
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+    <link href="css/booklayout.css" rel="stylesheet" type="text/css" />
+    <link rel="StyleSheet" href="css/equationrollover.css" type="text/css" media="screen" />
+    <link href="css/quizzes.css" type="text/css" rel="stylesheet" />
+    <link href="css/alert.css" type="text/css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open Sans" rel="stylesheet" type="text/css" />
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="dictionary/jquery-1.5.1.min.js"></script>
+    <script language="javascript" type="text/javascript" src="dictionary/dictionary.js"></script>
+    <script language="javascript" type="text/javascript" src="dictionary/definitions.js"></script>
+    <script language="javascript" type="text/javascript" src="js/probforces.js"></script>
+	<script src="https://www.w3schools.com/lib/w3.js"></script>
+	
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-109277761-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-109277761-1');
+</script>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row" style="background-color: #194759;">
+            <div class="text-left col-sm-12">
+                <img align="left" src="images/wcmarathon.png" width="139" height="140" alt="" /><img src="images/header.png" width="732" height="70" alt="" />
+                <p><font size="+3" color="#DFF2F2">Chapter 15: Electromyography (EMG)</font>
+                </p>
+            </div>
+        </div>
+    </div>
+
+<div w3-include-html="navbar.html"></div>
+   
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="text-left col-sm-9">
+                <h3>Objectives</h3>
+
+                <ul>
+                    <li>Describe the process of muscle activation</li>
+                    <li>Describe how EMG can be measured</li>
+                    <li>Describe how EMG signals are processed</li>
+                    <li>Interpret EMG signals related to fiber type, fatigue, and</li>
+                    <li>Determine the strengths and limitation of EMG measurements</li>
+                </ul>
+
+			  <h2>Chapter 15: Electromyography <font color="#FF0000">(Page Under Development)</font></h2>
+				<p><table width="308" align="right"><tr>
+				  <td width="302"><img src="images/voltmeter.jpg" width="300" style="max-width: 100%; height: auto" alt=""/>Figure 1-Voltmeter for measuring electrical potential</td></tr></table>Muscle activation leads to a change in electrical potential around muscle membranes. Using surface electrodes or fine wires placed inside muscle, the electrical potential can be measured similar to how a voltmeter measures the electrical potential on a battery (<span class="Figures">Figure 1</span>).</p>
+              <p>The voltages measured using electromyography (EMG) can be measured many times per second providing the frequency and amplitude of electrical potential changes which provide much useful information about the activation of muscle.</p>
+              <p>&nbsp;</p>
+              <h3>Muscle Activation</h3>
+				<p>When a motor unit is stimulated, acetylcholine (ACh) is released to the sarcolemma (muscle membrane). The interaction of ACh with gates on the sarcolemma allows positively charged sodium (Na<sup>+</sup>) to flow into the negatively charged intracellular space. Initially, the electrical potential is -90 mV between the intra and extracellular space. The entry of Na<sup>+</sup>creates a signal that travels to the myofibrils within the muscle fiber. When the Na<sup>+</sup> ions arrive, they precipitate the release of Calcium ions (Ca<sup>2+</sup>) which are used with ATP to contract the muscle at the actin/myosin level.</p>
+			<p>
+			Once the voltage shifts from -90 mV to around -55 mV, the series of events that lead to muscle activation occurs. This will occur anywhere from 10-500 Hz.</p>
+			<h3>Measurement of Muscle Activity</h3>
+              <p><table width="308" align="right"><tr>
+				  <td width="302"><img src="images/emg-electrode.jpg" width="400" style="max-width: 100%; height: auto" alt=""/>Figure 2-EMG electrode placed on the lower leg</td></tr></table>
+			Electrodes placed on the skin can be sensitive enough to pickup the voltage changes that are occuring with the depolarization across the sarcolemma (<span class="Figures">Figure 2</span>). These electrodes will pick up activity of multiple motor units according to the freqency and magnitude of activation. Single fiber needle electrodes can also be inserted into muscle allowing for measurements of individual muscle fibers.
+			</p>
+              <h3>Processing of EMG Signals</h3>
+		<p><table width="488" align="left"><tr>
+		  <td width="480"><img src="images/rawemg.png" width="474" style="max-width: 100%; height: auto" alt=""/>Figure 3-Raw EMG signal of the brachioradialis duirng isometric wrist flexion</td></tr></table>
+		<p>The raw EMG signal (<span class="Figures">Figure 3</span>) is the sum of all the voltages being received from any motor units that surface electrodes are in position to receive. Depending upon the strength of each signal, distance between electrodes and motor units, and tissues between electrodes and motor units, amplitudes of the initial signal will be decreased by varying amounts.  Since the signals are all summed, some will partly amplify others while others will partly diminish others. The frequencies of signals may also vary. There is no way to separate the signals from each motor unit, but there are some methods to interpret useful information from the raw signal. Since signals are received in positive and negative directions, some signals will be viewed as positive while others will be negative. The average of the signals will be very close to zero. The first step of processing is typically <strong>full-wave rectification</strong>. This involves taking the absolute value of every data point.</p>
+		</p>
+		<p><strong>Filtering</strong> </p>
+		<p>After this,  data are normally filtered due to some of the signal coming from electrical interference. A notch filter is normally applied at the frequency of AC current, which in the US is 60 Hz. The notch filter removes much of the noise at that specific frequency. However, some of the true EMG signal is included in this signal. A band-pass filter will also be applied which allows frequencies matching the expected EMG frequencies to pass through. Various situations will use different cut-off frequencies for this, but may be between about 10 and 500 Hz.</p>
+                <p><strong>Root Mean Square</strong>
+                <table width="488" align="right"><tr>
+                  <td width="480"><img src="images/rms.png" width="474" style="max-width: 100%; height: auto" alt=""/>Figure 4-Root mean square (RMS) across time</td></tr></table>
+		<p>Another approach for quantification of muscle activity is the root mean square (RMS). All data is squared. Those results are summed, then divided by the number of observations. Finally, the square root is taken of that result (<span class="Figures">Figure 4</span>). Integrating RMS data across time provides the area under the rectified signal will provide a number in Volt seconds allowing for a quantification of muscle activity. The magnitudes of the RMS at any point in time or averaged across time is a common method for looking at how activated the muscle is relative to some reference such as the RMS of a maximum voluntary contraction.
+                </p>
+                </p>
+              <p><strong>Fast-Fourier Transform (Power Spectrum)</strong> </p>
+	<p>The Fast-Fourier Transform (FFT) is often used to calcuate the frequencies present in the EMG signal. Multiple frequencies will be provided in the FFT output. This is typically reported in a power spectrum graph (<span class="Figures">Figure 5</span>). This will produce an output of the likelihood of any given frequency to be present in the signal. Multiple frequencies will be displayed in a power spectrum graph since multiple motor units are providing the signals that the surface electrodes will receive.  Some will be stronger signals than others based upon the strength of their signal, the distance from the measurement area, and the tissues between the electrode and motor unit. The output of FFT allows for calculation of median frequency. This is where 50% of the total power is observed. The most common use of calculating median frequency is determining fatigue across time.</p>
+	<p>&nbsp;</p>
+              <table width="488" align="left" valign="top"><tr>
+	<td width="480"><img src="images/powerspectrum.png" width="474" style="max-width: 100%; height: auto" alt=""/><br>
+		      Figure 5-Power spectrum created through Fast-Fourier Transform</td></tr></table>
+                
+				<h3>Uses of EMG Outputs</h3>
+              <p><strong>Magnitude of Voluntary Contractions</strong></p>
+	<p>After placing the electrodes on the skin, a person could perform a sub-maximal or maximal voluntary contraction. This voltage can be used as comparison for subsequent activations. <span class="Figures">Figure 6</span> shows 5 seconds of vastus lateralis activity while running.  Notice the variation in maximum amplitudes step-by-step. If an EMG measurement had taken place prior to the running with the subject performing a maximum voluntary contraction during something like a knee extension, the data might be reported as a percent of maximum. This is a nice way to classify the magnitude of a contraction. There are challenges with this approach though. During dynamic activities, surface electrodes will not always pick up the same motor units in the same way due to movement of various tissues. Another common approach to help here is to use the maximum activity during the data collection and call that 100%.</p>
+	<p>For other movements and isometric activations, it is common to have a reference position or activation that is not maximal effort. Then, the data is all set to that reference and might have values above and below 100%.</p>
+	<table width="488" align="right" valign="top">
+	<tr>
+	<td width="480"><img src="images/vastus.png" width="474" style="max-width: 100%; height: auto" alt=""/><br>
+        Figure 6-Five seconds of root mean square EMG of the vastus lateralis during running</td></tr></table>
+              <p><strong>Fatigue</strong></p>
+              <p>Fatigue is commmonly categorized through calculations of median frequency across time. As someone experiences neuromuscular fatigue, the median frequency will gradually decrease. Abilities across the pathway leading to activation of type I fibers will decrease resulting in a lower activation frequency.</p>
+              <p><strong>Electromechanical Delay</strong></p>
+              <p>The timing of muscle activation is very accurate along with the timing of many force measuring devices. This allows researchers to measure electromechanical delay. This is the time from when muscle activation occurs until force is recorded at the end of the limb or other body part.  This is useful for reflex studues. For example, someone might be watching a display that changes color. When the color changes, they squeeze a handgrip measuring device. The researchers then have the time from stimulus, to muscle activation, to force at the hand.</p>
+			  <h3>Limitations of EMG</h3>
+				<p>While much useful data can be obtained through electromyography, there are limitations that researchers must be aware of to avoid making incorrect conclusions about their data collections. Surface electrodes are separated from the motor units by skin, adipose tissue, and other muscles. This leads to a loss of signal dependent upon the these tissues and will not be consistent across people or even different locations on the same person. </p>
+				<p>For dynamic activities, the electrode will move with the skin, which is usually not matching the movement of the muscle. Even if the same motor units are being measured, they will likely be in different locations to measurements taken at another point in time leading to a change in the measured amplitudes or even direction of the signal passing under the electrode.</p>
+				<p>It is difficult with certain areas to isolate one muscle. Consider measuring the rectus femoris. There is no way to know whether the vastus medialis is being partly received in the same surface electrode that is placed over the rectus femoris. A similar issue arises when try to measure the vastus medialis or any deep muscle. Having the electrodes record signals far from the skin is challenging and will often have the trouble of more superficial muscles interfering with the desired signal.</p>
+				<p>Many of the problems listed above can be solved with fine-wire electrodes, but these can be painful and are restricted in use in many countries or states.</p>
+					
+                <h3>Conclusion</h3>
+                <p>EMG is a valuable tool in biomechanics for certain uses. The limitations listed above keep researchers from certain measurements of interest, but can still provide some useful and accurate information. Electromechanical delay, the timing of muscle activity, magnitues of activation, and frequencies of activation are very helpful in certain studies, but must be well-thought through in terms of the methodology to avoid making incorrect conclusions.</p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+
+
+            </div>
+
+
+
+
+
+                <div class="col-sm-3 text-left" style="background-color: #FFFFFF;">
+
+                    <h3>Practice
+                    </h3>
+                    <p>
+
+                        <br />
+                        <div class="cqProblem">
+                            <div class="main">
+                                <div class="cqpanel">
+                                    <div id="cqtitle">
+                                        <h3>Concept Quiz: Muscle Mechanics</h3>
+                                    </div>
+                                    <br/>
+                                    <h5>
+                                        <div id="quiz"></div>
+                                    </h5>
+                                    <div class="cqbutton" id="next">
+                                        <a href="#">
+                                            <font color="D8F2F0">Next</font>
+                                        </a>
+                                    </div>
+                                    <div class="cqbutton" id="prev">
+                                        <a href="#">
+                                            <font color="D8F2F0">Prev</font>
+                                        </a>
+                                    </div>
+                                    <div class="cqbutton" id="start">
+                                        <a href="#">
+                                            <font color="D8F2F0">Start Over</font>
+                                        </a>
+                                    </div>
+                                    <p>&nbsp;</p>
+                                    <p>&nbsp;</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p>&nbsp;</p>
+                    </p>
+
+                </div>
+
+                <div class="row">
+                    <div class="text-center col-md-6 col-md-offset-3">
+                        <p>Copyright &copy; <script>document.write( new Date().getFullYear() );</script> &middot; All Rights Reserved &middot; <a href="http://biomechanics.byu.edu/">BYU Biomechanics</a>
+                        </p>
+                    </div>
+                </div>
+                <hr>
+            </div>
+        </div>
+
+        <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+        <script src="js/jquery-1.11.3.min.js"></script>
+        <script src="js/bootstrap.js"></script>
+        <script type="text/javascript" src="js/quizmusclemechanics.js"></script>
+        <script>w3.includeHTML();</script>
+
+</body>
+
+</html>

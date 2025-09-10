@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div style="max-width: 800px; margin-left: 10px; margin-top: 10px; text-align: left;">
+        Select any two images to see them full size and side-by-side for comparisons.  When you click on more images a new selection will begin.
+    </div>
+    <div id="image-gallery">
+        <div class="thumbnail" onclick="selectImage('cross1.jpg')" data-src="cross1.jpg">
+            <img src="cross1.jpg" alt="Cross section 1">
+            <p>Cross section view of injured side</p>
+        </div>
+        <div class="thumbnail" onclick="selectImage('cross2.jpg')" data-src="cross2.jpg">
+            <img src="cross2.jpg" alt="Cross section 2">
+            <p>Cross section view of healthy side</p>
+        </div>
+        <div class="thumbnail" onclick="selectImage('side3.jpg')" data-src="side3.jpg">
+            <img src="side3.jpg" alt="Side view 1">
+            <p>Side view of injured side</p>
+        </div>
+        <div class="thumbnail" onclick="selectImage('side4.jpg')" data-src="side4.jpg">
+            <img src="side4.jpg" alt="Side view 2">
+            <p>Side view of healthy side</p>
+        </div>
+        <div class="thumbnail" onclick="selectImage('elast1.jpg')" data-src="elast1.jpg">
+            <img src="elast1.jpg" alt="Power doppler 1">
+            <p>Vascularization of injured side. Vascularization appears when greater blood flow is needed for healing tissues.</p>
+        </div>
+        <div class="thumbnail" onclick="selectImage('elast2.jpg')" data-src="elast2.jpg">
+            <img src="elast2.jpg" alt="Elastography 2">
+            <p>Vascularization of healthy side. The lack of colorization shows a lack of vascularization.</p>
+        </div>
+    </div>
+    <div id="selected-images">
+        <!-- Selected images will be displayed here -->
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

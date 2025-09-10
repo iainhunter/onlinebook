@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+	<meta name="google" content="notranslate">
+	<meta http-equiv="Content-Language" content="en">
+    <title>Places Searchbox</title>
+    <style>
+        /* Always set the map height explicitly to define the size of the div
+       * element that contains the map. */
+
+        #map {
+            height: 400px;
+            width: 600px;
+        }
+
+        }
+
+        /* Optional: Makes the sample page fill the window. */
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #description {
+            font-family: Roboto;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        #infowindow-content .title {
+            font-weight: bold;
+        }
+
+        #infowindow-content {
+            display: none;
+        }
+
+        #map #infowindow-content {
+            display: inline;
+        }
+
+        .pac-card {
+            margin: 10px 10px 0 0;
+            border-radius: 2px 0 0 2px;
+            box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            background-color: #fff;
+            font-family: Roboto;
+        }
+
+        #pac-container {
+            padding-bottom: 12px;
+            margin-right: 12px;
+        }
+
+        .pac-controls {
+            display: inline-block;
+            padding: 5px 11px;
+        }
+
+        .pac-controls label {
+            font-family: Roboto;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        #pac-input {
+            background-color: #fff;
+            font-family: Roboto;
+            font-size: 15px;
+            font-weight: 300;
+            margin-left: 12px;
+            padding: 0 11px 0 13px;
+            text-overflow: ellipsis;
+            width: 400px;
+        }
+
+        #pac-input:focus {
+            border-color: #4d90fe;
+        }
+
+        #title {
+            color: #fff;
+            background-color: #4d90fe;
+            font-size: 25px;
+            font-weight: 500;
+            padding: 6px 12px;
+        }
+
+        #target {
+            width: 345px;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+
+</head>
+
+<body>
+    <input id="pac-input" class="controls" type="text" placeholder="Search Box">
+    <div id="map"></div>
+
+    <table border="0" width="450">
+        <tr>
+            <td>
+                Location:
+            </td>
+            <td colspan="2">
+                <label id="lblLocation">
+            </label>
+            </td>
+        </tr>
+		<tr>
+            <td>
+                Latitude (deg):
+            </td>
+            <td colspan="2">
+                <label id="lblLatitude">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Longitude (deg):
+            </td>
+            <td colspan="2">
+                <label id="lblLongitude">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Elevation (m):
+            </td>
+            <td colspan="2">
+                <label id="lblElevation">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Gravity (m/s<sup>2</sup>):
+            </td>
+            <td colspan="2">
+                <label id="lblGravity">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Current Temperature (deg C):
+            </td>
+            <td colspan="2">
+                <label id="lblTemp">
+            </label>
+            </td>
+        </tr>
+		        <tr>
+            <td>
+                Current Pressure ():
+            </td>
+            <td colspan="2">
+                <label id="lblPressure">
+            </label>
+            </td>
+        </tr>
+		        <tr>
+            <td>
+                Current Humidity (%):
+            </td>
+            <td colspan="2">
+                <label id="lblHumidity">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Current Air Density (kg/m<sup>3</sup>):
+            </td>
+            <td colspan="2">
+                <label id="lblDensity">
+            </label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Current Wind (m/s):
+            </td>
+            <td colspan="2">
+                <label id="lblWind">
+            </label>
+            </td>
+        </tr>
+
+    </table>
+
+
+    <script>
+        function initAutocomplete() {
+            var map = new google.maps.Map(document.getElementById('map'), {
+                center: {
+                    lat: -33.8688,
+                    lng: 151.2195
+                },
+                zoom: 13,
+                mapTypeId: 'satellite'
+            });
+
+            // Create the search box and link it to the UI element.
+            var input = document.getElementById('pac-input');
+            var searchBox = new google.maps.places.SearchBox(input);
+            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+            // Bias the SearchBox results towards current map's viewport.
+            map.addListener('bounds_changed', function() {
+                searchBox.setBounds(map.getBounds());
+            });
+
+            //Create elevation request
+            var elevator = new google.maps.ElevationService;
+            map.addListener('click', function(event) {
+                displayLocationElevation(event.latLng, elevator, event.latLng.lat(), event.latLng.lng());
+            });
+
+
+            var markers = [];
+            // Listen for the event fired when the user selects a prediction and retrieve
+            // more details for that place.
+            searchBox.addListener('places_changed', function() {
+                var places = searchBox.getPlaces();
+
+                if (places.length == 0) {
+                    return;
+                }
+
+                // Clear out the old markers.
+                markers.forEach(function(marker) {
+                    marker.setMap(null);
+                });
+                markers = [];
+
+                // For each place, get the icon, name and location.
+                var bounds = new google.maps.LatLngBounds();
+                places.forEach(function(place) {
+                    if (!place.geometry) {
+                        console.log("Returned place contains no geometry");
+                        return;
+                    }
+                    var icon = {
+                        url: place.icon,
+                        size: new google.maps.Size(71, 71),
+                        origin: new google.maps.Point(0, 0),
+                        anchor: new google.maps.Point(17, 34),
+                        scaledSize: new google.maps.Size(25, 25)
+                    };
+
+                    // Create a marker for each place.
+                    markers.push(new google.maps.Marker({
+                        map: map,
+                        icon: icon,
+                        title: place.name,
+                        position: place.geometry.location
+                    }));
+
+                    if (place.geometry.viewport) {
+                        // Only geocodes have viewport.
+                        bounds.union(place.geometry.viewport);
+                    } else {
+                        bounds.extend(place.geometry.location);
+                    }
+                });
+                map.fitBounds(bounds);
+
+            });
+
+        }
+
+        function displayLocationElevation(location, elevator, valLat, valLong) {
+            // Initiate the location request
+            elevator.getElevationForLocations({
+                'locations': [location]
+            }, function(results, status) {
+                if (status === 'OK') {
+                    // Retrieve the first result
+                    if (results[0]) {
+                        var lblElevation = document.getElementById("lblElevation");
+                        lblElevation.textContent = Math.round(results[0].elevation);
+						
+                        var lblLatitude = document.getElementById("lblLatitude");
+                        lblLatitude.textContent = Math.round(valLat * 1000) / 1000;
+
+                        var lblLongitude = document.getElementById("lblLongitude");
+                        lblLongitude.textContent = Math.round(valLong * 1000) / 1000;
+
+                        var lblGravity = document.getElementById("lblGravity");
+                        var gravity = -(978032 * (1 + 0.0053 * Math.pow(Math.sin(valLat / 57.3), 2) - 0.000024 * Math.pow((Math.sin(valLat / 57.3)), 4)) - .3086 * results[0].elevation) / 100000;
+                        lblGravity.textContent = Math.round(gravity * 1000) / 1000;
+                        getWeather(valLat, valLong, results[0].elevation)
+                    } else {
+                    }
+                } else {
+
+                }
+            });
+
+            function getWeather(valLat, valLong, elev) {
+                $.getJSON("https://api.openweathermap.org/data/2.5/weather?lat=" + valLat + "&lon=" + valLong + "&APPID=8a6e2670b675ba3c4c3e772443112f9a", function(json) {
+                    console.log(JSON.stringify(json));
+					document.getElementById("lblLocation").innerHTML = json.name;
+					document.getElementById("lblTemp").innerHTML = Math.round((json.main.temp - 273.15)*10)/10;
+					document.getElementById("lblPressure").innerHTML = json.main.pressure;
+                	document.getElementById("lblHumidity").innerHTML = json.main.humidity;
+					var pressure = 101325 * Math.pow(1 - 0.0000225577 * elev, 5.25588);
+					var density = Math.round((pressure / (287.058 * (json.main.temp))) * 1000) / 1000;
+					document.getElementById("lblDensity").innerHTML = density;
+					document.getElementById("lblWind").innerHTML = json.wind.speed;
+                });
+            }
+
+        }
+    </script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD0ZXs3OmJlpX-qUkElt0N216rR_KiSbA8&libraries=places&callback=initAutocomplete" async defer></script>
+
+</body>
+
+</html>

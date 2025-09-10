@@ -1,0 +1,125 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    padding: 30px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    grid-gap: 20px; /* Space between grid items */
+    width: 900px;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    padding-bottom: 100px;
+}
+
+.input-group {
+    display: flex;          /* Use Flexbox */
+    align-items: center;    /* Vertically align the items in the center */
+    justify-content: flex-end; /* Align items to the right */
+    margin-bottom: 5px;    /* Reduced space between groups */
+}
+
+.input-group label {
+    margin-right: 10px;     /* Add some space between the label and the input */
+}
+
+.title {
+    grid-column: 1 / span 2; /* Make the title span two columns */
+}
+
+.left-content {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.right-content {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.right-content input[type="text"] {
+    margin-left: auto;   /* Right-align the text boxes */
+    text-align: center;  /* Center the values within the text boxes */
+    display: block;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+img {
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+input[type="text"], input[type="range"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    border-radius: 5px;  /* Rounded corners */
+}
+
+input[type="text"]:focus, input[type="range"]:focus {
+    box-shadow: 0 0 10px rgba(50, 150, 250, 0.7);
+    outline: none;
+}
+
+input[type="text"][readonly] {
+    background-color: #eee;
+}
+
+span {
+    display: inline-block;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.img-container {
+    position: relative;
+    width: 400px;  
+    height: auto;
+}
+
+#fullLeg, #lowerLeg {
+    position: absolute;
+    top: 0;  /* Position images at the top */
+    left: 0;
+    height: 410px;
+    width: auto;
+}
+
+.slider-container {
+    position: relative;
+    top: 440px;  /* Adjusted to position the slider below the images */
+    margin-top: 15px;
+}
+
+input[type="range"] {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+}
+
+#kneeAngle {
+    width: 300px;
+}
+
+#lowerLeg {
+    transform-origin: 182px 300px;  
+    transition: transform 0.3s ease; 
+    border: none;
+    box-shadow: none;
+    z-index: 1;
+}

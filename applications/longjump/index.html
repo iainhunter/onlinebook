@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head>
+	<title>Long Jump Takeoff</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+	<div class="instruction-box">
+		<h2>Long Jump Takeoff Angle</h2>
+		Instructions: Click on the hip throughout the jump.  The trajectory will be placed on the lower image.  The coordinates in meters will be placed in the text box.  Once you have dititized 26 frames, the takeoff angle will be displayed.  If you digitize all the frames, the data for every frame will be copied to the clipboard.
+	</div>
+	
+	<div class="grid-container">
+		<div class="imagepanel">
+			<div id="image-container">
+				<img src="" alt="Current Image" id="current-image">
+			</div>
+		</div>
+		<div id="trajectory-panel">
+			<div id="trajectory-container">
+				<img src="" alt="Trajectory Image" id="trajectory-image">
+				<canvas id="trajectory-canvas" width="500" height="1024" style="left: 1px; position: absolute"></canvas>
+			</div>
+		</div>
+		<div class="div1">
+			<div class="control-group">
+				<table><tr><td style="vertical-align: top;"><label for="coordinates-end">Hip Location (m)</label>
+				<textarea id="coordinates-end" readonly></textarea></td>
+					<td style="vertical-align: top;"><label for="takeoffAngle">Takeoff Angle (deg)</label>
+				<textarea id="takeoffAngle" readonly></textarea>
+					</td></tr></table>
+				
+			</div>
+		</div>
+	</div>
+	<script src="script.js"></script>
+</body>
+</html>
