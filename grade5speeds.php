@@ -1,110 +1,151 @@
 <?php
+// ===== (optional while debugging) =====
+// mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+// ini_set('display_errors', 1);
+// error_reporting(E_ALL);
+// =====================================
 
-    // First we execute our common code to connection to the database and start the session
-    require("../login/common.php");
-	include ("../ChromePhp.php");
+require("../login/common.php");
+include ("../ChromePhp.php");
 
-    // At the top of the page we check to see whether the user is logged in or not
-    if(empty($_SESSION['user']))
-    {
-        // If they are not, we redirect them to the login page.
-        header("Location: ../login/login.php");
-        // Remember that this die statement is absolutely critical.  Without it,
-        // people can view your members-only content without logging in.
-        die("Redirecting to login.php");
+if (empty($_SESSION['user'])) {
+    header("Location: ../login/login.php");
+    die("Redirecting to login.php");
+}
+
+// ---- Quiz config ----
+$chapterNum   = 7;
+$chapterName  = 'Running Speed';
+$numQuestions = 4;                         // MC: q1..q4; free-response: q5
+$validChoices = ["A","B","C","D","E","F","G", 0];
+
+// ---- User ----
+$data = htmlentities($_SESSION['user']['User_ID'], ENT_QUOTES, 'UTF-8');
+
+// Helper: POST preferred, fallback to GET
+function reqParam($k){ return $_POST[$k] ?? $_GET[$k] ?? null; }
+
+// ---- Collect answers ----
+$answers  = [];
+$continue = true;
+
+// MC q1..q4  (note the <, not <=)
+for ($i = 0; $i < $numQuestions; $i++) {
+    $qnum = $i + 1;                        // 1..4
+    $ans  = reqParam('q' . $qnum);
+
+    // Allow blank → store sentinel 0
+    if ($ans === null || $ans === '') $ans = 0;
+
+    // Validate only non-blank
+    if ($ans !== 0 && !in_array($ans, $validChoices, true)) {
+        $continue = false;
+        // echo "Invalid input for q{$qnum}: {$ans} ";
     }
+    $answers[$i] = $ans;
+}
 
-$columnArr = ["A","B","C","D","E","F","G",0];
+// Free response q5
+$answers[$numQuestions] = reqParam('q5') ?? '';
 
-  	//Read your session (if it is set)
-  	$data = htmlentities($_SESSION['user']['User_ID'], ENT_QUOTES, 'UTF-8');
-    $continue = true;
-	$numQuestions = 6;
-    $answer = [];
-	for ($i=0; $i <= $numQuestions; $i++) {
-		$qnum = $i +1;
-		$answer[$i] = $_GET['q' . $qnum];
-		  if (!in_array($answer[$i], $columnArr)) {
-			  $continue = false; 
-			  echo ("answer: " . $answer[$i] . "  prob#: " . $i . $continue . "  ");}
-	}
+// ---- Correctness key for Running Speed ----
+// q1=B, q2=A, q3=C, q4=B
+$isCorrect = [0,0,0,0];
+$isCorrect[0] = ($answers[0] === "B") ? 1 : 0;
+$isCorrect[1] = ($answers[1] === "A") ? 1 : 0;
+$isCorrect[2] = ($answers[2] === "C") ? 1 : 0;
+$isCorrect[3] = ($answers[3] === "B") ? 1 : 0;
 
+// Optional echo (matches your prior behaviour)
+$answer1 = $isCorrect[0] ? "CorrectB" : "";
+$answer2 = $isCorrect[1] ? "CorrectA" : "";
+$answer3 = $isCorrect[2] ? "CorrectC" : "";
+$answer4 = $isCorrect[3] ? "CorrectB" : "";
+echo $answer1 . ";;" . $answer2 . ";;" . $answer3 . ";;" . $answer4;
 
-	if ($answer[0]=="B") {$answer1="CorrectB"; $answer1Correct=1;}
-      else{$answer1Correct = 0;}
-	if ($answer[1]=="A") {$answer2="CorrectA"; $answer2Correct=1;}
-      else{$answer2Correct = 0;}
-  if ($answer[2]=="C") {$answer3="CorrectC"; $answer3Correct=1;}
-      else{$answer3Correct = 0;}
-  if ($answer[3]=="B") {$answer4="CorrectB"; $answer4Correct=1;}
-      else{$answer4Correct = 0;}
+date_default_timezone_set("America/Denver");
+$now = date('Y-m-d H:i:s'); // for DATETIME; switch to Y-m-d if column is DATE
 
+if ($continue === true) {
+    // Open DB
+    $conn = mysqli_connect($host, $username, $password, $dbname);
+    if (!$conn) die('Could not connect: ' . mysqli_connect_error());
 
-    $isCorrect[0] = $answer1Correct;
-    $isCorrect[1] = $answer2Correct;
-    $isCorrect[2] = $answer3Correct;
-    $isCorrect[3] = $answer4Correct;
+    // ---------- MC upsert (q1..q4) ----------
+    // 7 placeholders -> bind types 'sisisis'
+    $sqlMC = "
+        INSERT INTO Users_Answers
+            (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp)
+        VALUES
+            (?, ?, ?, ?, ?, ?, 'MC', ?)
+        ON DUPLICATE KEY UPDATE
+            User_Input = VALUES(User_Input),
+            Is_Correct = VALUES(Is_Correct),
+            Type = 'MC',
+            Time_Stamp = VALUES(Time_Stamp)
+    ";
+    $stmtMC = $conn->prepare($sqlMC);
+    if (!$stmtMC) die('Prepare failed (MC): ' . $conn->error);
 
-	$comma_separated = $answer1 . ";;" . $answer2 . ";;" . $answer3 . ";;" . $answer4;
-	echo($comma_separated);
-	date_default_timezone_set("America/Denver");
+    for ($i = 1; $i <= $numQuestions; $i++) {
+        $j = $i - 1;
+        $q = $i;
+        $text    = $answers[$j];     // 0 if blank
+        $correct = $isCorrect[$j];   // 0/1
 
-  // done only if there is originially nothing in the column: User_Input
-  $queriesInsert = [];
-echo("Numquestions: " . $numQuestions); 
+        if (!$stmtMC->bind_param('sisisis', $data, $chapterNum, $chapterName, $q, $text, $correct, $now)) {
+            die('Bind failed (MC): ' . $stmtMC->error);
+        }
+        if (!$stmtMC->execute()) {
+            error_log("MC upsert failed for q{$q}: " . $stmtMC->error);
+            die('Execute failed (MC): ' . $stmtMC->error);
+        }
+    }
+    $stmtMC->close();
 
-  for ($i=1; $i <= $numQuestions; $i++) {
-    $j = $i -1;
-    $text = $answer[$j];
-    array_push($queriesInsert, "INSERT INTO Users_Answers (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp) VALUES ('" . $data . "', 1, 'Running Speed', '". $i ."', '" . $text . "', " . $isCorrect[$j] . ", 'MC', '" . date('d-M-Y') . "')");
-  }
-	echo("INSERT INTO Users_Answers (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp) VALUES ('" . $data . "', 1, 'Running Speed', '". $i ."', '" . $text . "', " . $isCorrect[$j] . ", 'MC', '" . date('d-M-Y') . "')");
+    // ---------- Free response upsert (q5) ----------
+    // If Is_Correct can be NULL in your schema, set $saIsCorrectAllowsNull = true.
+    $questionNum  = $numQuestions + 1;        // 5
+    $freeResponse = $answers[$numQuestions];
+    $saIsCorrectAllowsNull = false;           // flip to true if column allows NULL
 
-  // done only if there is originially something in the column: User_Input
-	if ($continue == true) {
-  $queriesUpdate = [];
-  for ($i=1; $i <= $numQuestions; $i++) {
-    $j = $i - 1;
-    $text = $answer[$j];
-    array_push($queriesUpdate, "UPDATE Users_Answers SET User_Input = '". $text ."', Is_Correct = " . $isCorrect[$j] . ", Type = 'MC', Time_Stamp = '" . date('d-M-Y') . "' WHERE User_ID = '" . $data . "' AND Chapter_Name = 'Running Speed' AND Question = '". $i ."' ");
-  }
-
-  // open db connection
-  $conn = mysqli_connect($host, $username, $password, $dbname);
-  if (!$conn) die('Could not connect: ' . mysqli_error($conn));
-
-  for ($i=1;$i <= $numQuestions; $i++) {
-    $j = $i - 1;
-    $sql = "SELECT User_Input FROM Users_Answers WHERE User_ID = '" . $data . "' AND Chapter_Name = 'Running Speed' AND Question = '". $i ."' ";
-    $result = $conn->query($sql);
-
-    // checks which query to run insert or update
-    if ($result->num_rows > 0) {
-      $result = $conn->query($queriesUpdate[$j]);
-     // //ChromePhp::log("update: " . $queriesUpdate[$j]);
+    if ($saIsCorrectAllowsNull) {
+        $sqlSA = "
+            INSERT INTO Users_Answers
+                (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp)
+            VALUES
+                (?, ?, ?, ?, ?, NULL, 'SA', ?)
+            ON DUPLICATE KEY UPDATE
+                User_Input = VALUES(User_Input),
+                Type = 'SA',
+                Time_Stamp = VALUES(Time_Stamp)
+        ";
     } else {
-      $result = $conn->query($queriesInsert[$j]);
-     // //ChromePhp::log("insert: " . $queriesInsert[$j]);
+        $sqlSA = "
+            INSERT INTO Users_Answers
+                (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp)
+            VALUES
+                (?, ?, ?, ?, ?, 0, 'SA', ?)
+            ON DUPLICATE KEY UPDATE
+                User_Input = VALUES(User_Input),
+                Type = 'SA',
+                Time_Stamp = VALUES(Time_Stamp)
+        ";
     }
-  }
 
-  $questionNum = $numQuestions + 1;
+    // 6 placeholders -> bind types 'sisiss'
+    $stmtSA = $conn->prepare($sqlSA);
+    if (!$stmtSA) die('Prepare failed (SA): ' . $conn->error);
 
-  //free response code
-  $sql = "SELECT User_Input FROM Users_Answers WHERE User_ID = '" . $data . "' AND Chapter_Name = 'Running Speed' AND Question = '". $questionNum ."'";
-  $result = $conn->query($sql);
+    if (!$stmtSA->bind_param('sisiss', $data, $chapterNum, $chapterName, $questionNum, $freeResponse, $now)) {
+        die('Bind failed (SA): ' . $stmtSA->error);
+    }
+    if (!$stmtSA->execute()) {
+        error_log("SA upsert failed for q{$questionNum}: " . $stmtSA->error);
+        die('Execute failed (SA): ' . $stmtSA->error);
+    }
+    $stmtSA->close();
 
-  $freeResponse = $answer[$numQuestions];
-  if ($result->num_rows > 0) {
-    $sql = "UPDATE Users_Answers SET User_Input = '". $freeResponse ."', Time_Stamp = '" . date('d-M-Y') . "' WHERE User_ID = '" . $data . "' AND Chapter_Name = 'Running Speed' AND Question = '". $questionNum ."' ";
-   // //ChromePhp::log($sql);
-    $result = $conn->query($sql);
-  } else {
-    $sql = "INSERT INTO Users_Answers (User_ID, Chapter, Chapter_Name, Question, User_Input, Is_Correct, Type, Time_Stamp) VALUES ('" . $data . "', 1, 'Running Speed', '". $questionNum ."', '" . $freeResponse . "', NULL, 'SA', '" . date('d-M-Y') . "')";
-    $result = $conn->query($sql);
-  }
-	}
-  //end connection
-  mysqli_close($conn);
-
+    mysqli_close($conn);
+}
 ?>

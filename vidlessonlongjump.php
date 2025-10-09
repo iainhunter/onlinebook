@@ -1,479 +1,451 @@
-<?php 
+<?php
+    // --- Auth & access window -------------------------------------------------
+    require("login/common.php");
 
-    // First we execute our common code to connection to the database and start the session 
-    require("login/common.php"); 
-     
-    // At the top of the page we check to see whether the user is logged in or not 
-    if(empty($_SESSION['user'])) 
-    { 
-        // If they are not, we redirect them to the login page. 
-        header("Location: login/login.php"); 
-         
-        // Remember that this die statement is absolutely critical.  Without it, 
-        // people can view your members-only content without logging in. 
-        die("Redirecting to login.php"); 
-    } 
-
-    //Then, check to see if user has an active account or if their account is expired
+    if (empty($_SESSION['user'])) {
+        header("Location: login/login.php");
+        die("Redirecting to login.php");
+    }
 
     $date1 = strtotime($_SESSION['user']['Register_Date']);
     $date2 = strtotime(date('Y-m-d'));
-    $secs = $date2 - $date1;// == <seconds between the two times>
+    $secs  = $date2 - $date1;
 
-    //This allows Admin Access for any user with the Register_Date of 1111-11-11, 0000-00-00 is the default register_date,
-    //  so it wouldn't make sense to use 0000-00-00 for Admin Access...
-
-    if ($_SESSION['user']['Register_Date'] == '1111-11-11')
-    {
+    // Admin override using 1111-11-11
+    if ($_SESSION['user']['Register_Date'] === '1111-11-11') {
         $secs = 0;
     }
 
-    //Check to see if user has active account or not, if not, then redirect back to access page to renew account
-
-    if($secs >= 31536000) //This is the number of seconds in a year
-    {
-        // If they do not, we redirect them to the access page.
+    // Expired? -> access page
+    if ($secs >= 31536000) { // 1 year in seconds
         header("Location: access.php");
-
-        // Remember that this die statement is absolutely critical.  Without it,
-        // people can view your members-only content without logging in.
         die("Redirecting to access.php");
-    } 
-
-    // Everything below this point in the file is secured by the login system 
-     
-    // We can display the user's username to them by reading it from the session array.  Remember that because 
-    // a username is user submitted content we must use htmlentities on it before displaying it to the user.	if((empty($_SERVER["HTTPS"]) || $_SERVER["HTTPS"] !== "on"))
-
-?> 
-
-
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Forces</title>
-	
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-	<script type="text/javascript" src="js/VideoFrame.min.js"></script>
-	<link href="css/videoquiz.php" rel="stylesheet" type="text/css" />
-	<link href="https://fonts.googleapis.com/css?family=Open Sans" rel="stylesheet" type="text/css" />
-    <script src="js/w3.js"></script>
-	<meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-	<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-109277761-1"></script>
-	<style>
-		@media (max-width: 1000px) {
-			.grid-container  {
-			grid-template-areas: 'header' 
-			'left'  
-			'right' 
-			'footer';
-		}
-			h3 { margin-top: 70px; }
-	</style>
-	
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-	  gtag('config', 'UA-109277761-1');
-	</script>
+  <meta charset="UTF-8" />
+  <title>Long Jump — Video Quiz</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  <!-- Fonts & styles -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto" rel="stylesheet" />
+  <link href="css/videoquiz.php" rel="stylesheet" type="text/css" />
+
+  <!-- Scripts (load BEFORE we call w3.includeHTML) -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+  <script src="js/VideoFrame.min.js"></script>
+  <script src="js/w3.js"></script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-109277761-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-109277761-1');
+  </script>
+
+  <style>
+    @media (max-width: 1000px) {
+      .grid-container  {
+        grid-template-areas:
+          'header'
+          'left'
+          'right'
+          'footer';
+      }
+      h3 { margin-top: 70px; }
+    }
+  </style>
 </head>
-
 <body>
 <div class="grid-container">
-	<div class="header">
-		<img align="left" src="images/wcmarathon.png" width="139" height="140" alt="" /><div class="HeaderTitle">Physics of Human Movement <div style="font-size: 15px" id="txtCourse"></div></div>
-		<p>Video Quiz: Long Jump</p>
-		<div id="menubar"></div>
+  <div class="header">
+    <img align="left" src="images/wcmarathon.png" width="139" height="140" alt="" />
+    <div class="HeaderTitle">
+      Physics of Human Movement
+      <div style="font-size: 15px" id="txtCourse"></div>
     </div>
-	
-	
-	<div class="left">
-				
-	<!-- Fixed at top -->
-	 <div style="float:left; width: 720px">
-	 <div style="height:800px;">
-		 
-		 <h1>Video Application: Chapter 1 - Long Jump</h1>
-	<video border="1" controls height="auto" style="max-width: 720px;" id="video"> 
-		<source src="movies/hendersonj844.mp4" type="video/mp4">
-		<source src="movies/hendersonj844.webm" type="video/webm">
-	</video>
-	
-	<div class="grid-container-2">
-		<div class="grid-item"><button class="quizButton" id="Q1">Image for Questions 1 &amp; 2</button>
-		<button class="quizButton" id="Q3">Image for Questions 3 &amp; 4</button>
-		<button class="quizButton" id="Q5">Image for Questions 5 &amp; 6</button>
-		<button id="submitbutton" onclick="gradeQuiz()">Submit</button></div>
-		
-	 </div>
-	 </div>
-	</div>
-	 
-		</div>
-		<div class="middle">
-	 <!--  Scrollable  -->
-	 <div style="background-color: white; float: right; max-width: 600px; height: auto; overflow:auto;">
-		 <div class="info" id="info"></div>
-         <h2>Questions:</h2>
-		 <div class="info">The graph below the video represents the forces from the ground reacting to Jeff's foot contact. The red curve represents the anterior/posterior force (forwards/backwards) direction. Negative represents the ground opposing the direction of motion. The units for the vertical axis are multiples of body weight.</div>
-		 <ol>
-            	<li>
-					<h3>Jeff's horizontal acceleration in the anterior/posterior direction (forwards/backwards) at this time is...</h3>
-					<div><input type="radio" name="question-1-answers" id="question-1-answers-A" value="A" />
-                    <label for="question-1-answers-A">A) Negative <span id="q1A" value=""></span></label></div>
-                    <div><input type="radio" name="question-1-answers" id="question-1-answers-B" value="B" />
-                    <label for="question-1-answers-B">B) Zero <span id="q1B" value=""></span></label></div>
-                    <div><input type="radio" name="question-1-answers" id="question-1-answers-C" value="C" />
-                    <label for="question-1-answers-C">C) Positive <span id="q1C" value=""></span></label></div>
-                    <div><input type="radio" name="question-1-answers" id="question-1-answers-D" value="D" />
-                    <label for="question-1-answers-D">D) None of the above <span id="q1D" value=""></span></label></div>
-               </li>
-                
-                <li>
-                    <h3>Jeff's vertical acceleration at this point is...</h3>
-                    <div><input type="radio" name="question-2-answers" id="question-2-answers-A" value="A" />
-                    <label for="question-2-answers-A">A) Downwards <span id="q2A" value=""></span></label></div>
-                    <div><input type="radio" name="question-2-answers" id="question-2-answers-B" value="B" />
-                    <label for="question-2-answers-B">B) Zero <span id="q2B" value=""></span></label></div>
-                    <div><input type="radio" name="question-2-answers" id="question-2-answers-C" value="C" />
-                    <label for="question-2-answers-C">C) Upwards <span id="q2C" value=""></span></label></div>
-                    <div><input type="radio" name="question-2-answers" id="question-2-answers-D" value="D" />
-                    <label for="question-2-answers-D">D) None of the above <span id="q2D" value=""></span></label></div>
-                </li>
-                
-                <li>
-                    <h3>What is true about Jeff's horizontal acceleration in the anterior/posterior direction (forwards/backwards) at this point in time?  There was a +0.5 m/s wind.</h3>
-                    <div><input type="radio" name="question-3-answers" id="question-3-answers-A" value="A" />
-                    <label for="question-3-answers-A">A) Very negative <span id="q3A" value=""></span></label></div>
-                    <div><input type="radio" name="question-3-answers" id="question-3-answers-B" value="B" />
-                    <label for="question-3-answers-B">B) Exactly zero <span id="q3B" value=""></span></label></div>
-                    <div><input type="radio" name="question-3-answers" id="question-3-answers-C" value="C" />
-                    <label for="question-3-answers-C">C) Slightly negative <span id="q3C" value=""></span></label></div>
-                    <div><input type="radio" name="question-3-answers" id="question-3-answers-D" value="D" />
-                    <label for="question-3-answers-D">D) Very positive <span id="q3D" value=""></span></label></div>
-                </li>
-                
-                <li>
-					<h3>What was Jeff's vertical acceleration at this point in time?</h3>
-					<div><input type="radio" name="question-4-answers" id="question-4-answers-A" value="A" />
-					<label for="question-4-answers-A">A) +9.8 m/s<sup>2</sup> <span id="q4A" value=""></span></label></div>
-					<div><input type="radio" name="question-4-answers" id="question-4-answers-B" value="B" />
-					<label for="question-4-answers-B">B) 0 m/s<sup>2</sup> <span id="q4B" value=""></span></label></div>
-					<div><input type="radio" name="question-4-answers" id="question-4-answers-C" value="C" />
-					<label for="question-4-answers-C">C) -9.8 m/s<sup>2</sup> <span id="q4C" value=""></span></label></div>
-					<div><input type="radio" name="question-4-answers" id="question-4-answers-D" value="D" />
-					<label for="question-4-answers-D">D) None of the above <span id="q4D" value=""></span></label></div>
-                </li>
-                
-                <li>
-					<h3>What is true about Jeff's horizontal acceleration in the anterior/posterior direction (forwards/backwards)at this point in time?</h3>
-                    <div><input type="radio" name="question-5-answers" id="question-5-answers-A" value="A" />
-                    <label for="question-5-answers-A">A) Zero <span id="q5A" value=""></span></label></div>
-                    <div><input type="radio" name="question-5-answers" id="question-5-answers-B" value="B" />
-                    <label for="question-5-answers-B">B) Positive <span id="q5B" value=""></span></label></div>
-                    <div><input type="radio" name="question-5-answers" id="question-5-answers-C" value="C" />
-                    <label for="question-5-answers-C">C) Negative <span id="q5C" value=""></span></label></div>
-                    <div><input type="radio" name="question-5-answers" id="question-5-answers-D" value="D" />
-                    <label for="question-5-answers-D">D) None of the above <span id="q5D" value=""></span></label></div>
-                </li>
-            
-				<li>
-                    <h3>What is true about Jeff's vertical acceleration at this point in time?</h3>
-                    <div><input type="radio" name="question-6-answers" id="question-6-answers-A" value="A" />
-                    <label for="question-6-answers-A">A) Upwards<span id="q6A" value=""></span></label></div>
-                    <div><input type="radio" name="question-6-answers" id="question-6-answers-B" value="B" />
-                    <label for="question-6-answers-B">B) Zero<span id="q6B" value=""></span></label></div>
-                    <div><input type="radio" name="question-6-answers" id="question-6-answers-C" value="C" />
-                    <label for="question-6-answers-C">C) Downwards<span id="q6C" value=""></span></label></div>
-                    <div><input type="radio" name="question-6-answers" id="question-6-answers-D" value="D" />
-                    <label for="question-6-answers-D">D) None of the above<span id="q6D" value=""></span></label></div>
-                </li>
-				
-				<li>
-                    <h3>What is desirable for horizontal and vertical forces during takeoff?</<h3>
-                    <div><textarea name="question-7-answers" id="question-7-answers-A" value=""></textarea></div>
-				</li>
-	 
-            </ol>
-	</div>
-						</div>
-						</div>
+    <p>Video Quiz: Long Jump</p>
+    <div id="menubar"></div>
+  </div>
 
-	
+  <div class="left">
+    <div style="float:left; width: 720px">
+      <div style="height:800px;">
+        <h1>Video Application: Chapter 1 — Long Jump</h1>
+
+        <video border="1" controls style="max-width: 720px;" id="video">
+          <source src="movies/hendersonj844.mp4" type="video/mp4">
+          <source src="movies/hendersonj844.webm" type="video/webm">
+        </video>
+
+        <div class="grid-container-2" style="margin-top:10px;">
+          <div class="grid-item">
+            <button class="quizButton" id="Q1">Image for Questions 1 &amp; 2</button>
+            <button class="quizButton" id="Q3">Image for Questions 3 &amp; 4</button>
+            <button class="quizButton" id="Q5">Image for Questions 5 &amp; 6</button>
+            <button id="submitbutton">Submit</button>
+          </div>
+        </div>
+
+        <!-- Optional: current frame readout -->
+        <div id="currentFrame" style="margin-top:6px; font-family:monospace;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="middle">
+    <div style="background-color: white; float: right; max-width: 600px; height: auto; overflow:auto;">
+      <div class="info" id="info"></div>
+
+      <h2>Questions:</h2>
+      <div class="info">
+        The graph below the video represents the forces from the ground reacting to Jeff's foot contact. The red curve
+        represents the anterior/posterior (forwards/backwards) direction. Negative represents the ground opposing the
+        direction of motion. The units for the vertical axis are multiples of body weight.
+      </div>
+
+      <ol>
+        <li>
+          <h3>Jeff's horizontal acceleration in the anterior/posterior direction (forwards/backwards) at this time is...</h3>
+          <div><input type="radio" name="question-1-answers" id="question-1-answers-A" value="A" />
+            <label for="question-1-answers-A">A) Negative <span id="q1A"></span></label></div>
+          <div><input type="radio" name="question-1-answers" id="question-1-answers-B" value="B" />
+            <label for="question-1-answers-B">B) Zero <span id="q1B"></span></label></div>
+          <div><input type="radio" name="question-1-answers" id="question-1-answers-C" value="C" />
+            <label for="question-1-answers-C">C) Positive <span id="q1C"></span></label></div>
+          <div><input type="radio" name="question-1-answers" id="question-1-answers-D" value="D" />
+            <label for="question-1-answers-D">D) None of the above <span id="q1D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>Jeff's vertical acceleration at this point is...</h3>
+          <div><input type="radio" name="question-2-answers" id="question-2-answers-A" value="A" />
+            <label for="question-2-answers-A">A) Downwards <span id="q2A"></span></label></div>
+          <div><input type="radio" name="question-2-answers" id="question-2-answers-B" value="B" />
+            <label for="question-2-answers-B">B) Zero <span id="q2B"></span></label></div>
+          <div><input type="radio" name="question-2-answers" id="question-2-answers-C" value="C" />
+            <label for="question-2-answers-C">C) Upwards <span id="q2C"></span></label></div>
+          <div><input type="radio" name="question-2-answers" id="question-2-answers-D" value="D" />
+            <label for="question-2-answers-D">D) None of the above <span id="q2D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>What is true about Jeff's horizontal acceleration in the anterior/posterior direction at this point in time? There was a +0.5 m/s wind.</h3>
+          <div><input type="radio" name="question-3-answers" id="question-3-answers-A" value="A" />
+            <label for="question-3-answers-A">A) Very negative <span id="q3A"></span></label></div>
+          <div><input type="radio" name="question-3-answers" id="question-3-answers-B" value="B" />
+            <label for="question-3-answers-B">B) Exactly zero <span id="q3B"></span></label></div>
+          <div><input type="radio" name="question-3-answers" id="question-3-answers-C" value="C" />
+            <label for="question-3-answers-C">C) Slightly negative <span id="q3C"></span></label></div>
+          <div><input type="radio" name="question-3-answers" id="question-3-answers-D" value="D" />
+            <label for="question-3-answers-D">D) Very positive <span id="q3D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>What was Jeff's vertical acceleration at this point in time?</h3>
+          <div><input type="radio" name="question-4-answers" id="question-4-answers-A" value="A" />
+            <label for="question-4-answers-A">A) +9.8 m/s<sup>2</sup> <span id="q4A"></span></label></div>
+          <div><input type="radio" name="question-4-answers" id="question-4-answers-B" value="B" />
+            <label for="question-4-answers-B">B) 0 m/s<sup>2</sup> <span id="q4B"></span></label></div>
+          <div><input type="radio" name="question-4-answers" id="question-4-answers-C" value="C" />
+            <label for="question-4-answers-C">C) -9.8 m/s<sup>2</sup> <span id="q4C"></span></label></div>
+          <div><input type="radio" name="question-4-answers" id="question-4-answers-D" value="D" />
+            <label for="question-4-answers-D">D) None of the above <span id="q4D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>What is true about Jeff's horizontal acceleration in the anterior/posterior direction at this point in time?</h3>
+          <div><input type="radio" name="question-5-answers" id="question-5-answers-A" value="A" />
+            <label for="question-5-answers-A">A) Zero <span id="q5A"></span></label></div>
+          <div><input type="radio" name="question-5-answers" id="question-5-answers-B" value="B" />
+            <label for="question-5-answers-B">B) Positive <span id="q5B"></span></label></div>
+          <div><input type="radio" name="question-5-answers" id="question-5-answers-C" value="C" />
+            <label for="question-5-answers-C">C) Negative <span id="q5C"></span></label></div>
+          <div><input type="radio" name="question-5-answers" id="question-5-answers-D" value="D" />
+            <label for="question-5-answers-D">D) None of the above <span id="q5D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>What is true about Jeff's vertical acceleration at this point in time?</h3>
+          <div><input type="radio" name="question-6-answers" id="question-6-answers-A" value="A" />
+            <label for="question-6-answers-A">A) Upwards <span id="q6A"></span></label></div>
+          <div><input type="radio" name="question-6-answers" id="question-6-answers-B" value="B" />
+            <label for="question-6-answers-B">B) Zero <span id="q6B"></span></label></div>
+          <div><input type="radio" name="question-6-answers" id="question-6-answers-C" value="C" />
+            <label for="question-6-answers-C">C) Downwards <span id="q6C"></span></label></div>
+          <div><input type="radio" name="question-6-answers" id="question-6-answers-D" value="D" />
+            <label for="question-6-answers-D">D) None of the above <span id="q6D"></span></label></div>
+        </li>
+
+        <li>
+          <h3>What is desirable for horizontal and vertical forces during takeoff?</h3>
+          <div><textarea name="question-7-answers" id="question-7-answers-A" rows="4" style="width:100%;"></textarea></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- Page JS -->
 <script>
-	
+// =================== CONFIG (Long Jump) =====================================
+const CHECK_URL = "php/checklongjump.php";
+const GRADE_URL_BASE = "php/gradelongjump.php";
 
-	
-$('#Q1').click(function(){
-	video.video.currentTime=32/10;
-	video.video.pause();
-})
-	
-$('#Q2').click(function(){
-	video.video.currentTime=32/10;
-	video.video.pause();
-})
-$('#Q3').click(function(){
-	video.video.currentTime=86/10;
-	video.video.pause();
-})
-$('#Q4').click(function(){
-	video.video.currentTime=86/10;
-	video.video.pause();
-})
-$('#Q5').click(function(){
-	video.video.currentTime=134/10;
-	video.video.pause();
-})
-$('#Q6').click(function(){
-	video.video.currentTime=134/10;
-	video.video.pause();
-})
-	
-var currentFrame = $('#currentFrame');
-var video = VideoFrame({id : 'video', frameRate: 10, callback : function(frame) {
-	currentFrame.html(frame);
-	}
-});
-	
-	
-			//Check previous results
-		var receiveddata = [];
-		receiveddata.length=0;
-		  
-	  if (window.XMLHttpRequest) {
-		// code for IE7+, Firefox, Chrome, Opera, Safari
-		xmlhttp=new XMLHttpRequest();
-	  } else { // code for IE6, IE5
-		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
-	  }
-	  xmlhttp.onreadystatechange=function() {
-		if (this.readyState==4 && this.status==200) {
-			console.log(this.responseText);
-			receiveddata = this.responseText.split(";;");
-			console.log(receiveddata);
-			if (receiveddata[receiveddata.length-1].length>2) {
-				document.getElementById('info').innerHTML = "<div class='welcome'>You completed this quiz on " + receiveddata[receiveddata.length - 1] + ". Check other <a href=vidlessonsummary.php>quizzes</a></div>";
-			}
-			else
-			{
-				document.getElementById('info').innerHTML = "<div class='welcome'>You have not completed this Video Quiz yet. Check other <a href=vidlessonsummary.php>quizzes</a></div>";
-			}
-		  }
-	  }
-	  xmlhttp.open("GET","php/checklongjump.php",true);
-	  xmlhttp.send();
+// If check returns LETTERS, use this key per question index; if it returns "CorrectX", this is ignored.
+const ANSWER_KEY_MAP = { 1:"A", 2:"C", 3:"C", 4:"C", 5:"C", 6:"A" };
 
-	
-	
-	
-	
-	
-	function gradeQuiz() {
-	  //Check if session is active
-	  if (window.XMLHttpRequest) {
-		// code for IE7+, Firefox, Chrome, Opera, Safari
-		xmlhttp=new XMLHttpRequest();
-	  } else { // code for IE6, IE5
-		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
-	  }
-	  xmlhttp.onreadystatechange=function() {
-		if (this.readyState==4 && this.status==200) {
-			console.log(this.responseText);
-		  }
-          if (this.responseText.length>100) {
-              console.log("You are not logged in");
-               document.getElementById("info").innerHTML = "<div class=welcome><font color='darkred'>Results were not submitted because you are not logged in. Open a new tab, log in to the book again and retry submission.</font></div>";
-          }
-	  }
-	  xmlhttp.open("GET","php/checkonline.php",true);
-	  xmlhttp.send();
-        
-   
-		var q1 = "O";
-		var q2 = "O";
-		var q3 = "O";
-		var q4 = "O";
-		var q5 = "O";
-		var q6 = "O";
+// Jump-to cues for the three buttons present on this page
+const VIDEO_CUES = [
+  { btnId: "Q1", time: 32/10 },
+  { btnId: "Q3", time: 86/10 },
+  { btnId: "Q5", time: 134/10 }
+];
 
-		var answers = new Array();
-		
-		if (document.getElementById("question-1-answers-A").checked) {q1="A";}
-		if (document.getElementById("question-1-answers-B").checked) {q1="B";}
-		if (document.getElementById("question-1-answers-C").checked) {q1="C";}
-		if (document.getElementById("question-1-answers-D").checked) {q1="D";}
-		if (document.getElementById("question-2-answers-A").checked) {q2="A";}
-		if (document.getElementById("question-2-answers-B").checked) {q2="B";}
-		if (document.getElementById("question-2-answers-C").checked) {q2="C";}
-		if (document.getElementById("question-2-answers-D").checked) {q2="D";}
-		if (document.getElementById("question-3-answers-A").checked) {q3="A";}
-		if (document.getElementById("question-3-answers-B").checked) {q3="B";}
-		if (document.getElementById("question-3-answers-C").checked) {q3="C";}
-		if (document.getElementById("question-3-answers-D").checked) {q3="D";}
-		if (document.getElementById("question-4-answers-A").checked) {q4="A";}
-		if (document.getElementById("question-4-answers-B").checked) {q4="B";}
-		if (document.getElementById("question-4-answers-C").checked) {q4="C";}
-		if (document.getElementById("question-4-answers-D").checked) {q4="D";}
-		if (document.getElementById("question-5-answers-A").checked) {q5="A";}
-		if (document.getElementById("question-5-answers-B").checked) {q5="B";}
-		if (document.getElementById("question-5-answers-C").checked) {q5="C";}
-		if (document.getElementById("question-5-answers-D").checked) {q5="D";}
-		if (document.getElementById("question-6-answers-A").checked) {q6="A";}
-		if (document.getElementById("question-6-answers-B").checked) {q6="B";}
-		if (document.getElementById("question-6-answers-C").checked) {q6="C";}
-		if (document.getElementById("question-6-answers-D").checked) {q6="D";}
-		var q7 = document.getElementById("question-7-answers-A").value;
-		
-		$.ajax({
-			type: "GET",
-			url: "php/gradelongjump.php?q1=" + q1 + "&q2=" +q2 + "&q3=" + q3 + "&q4=" + q4 + "&q5=" + q5
- + "&q6=" + q6 + "&q7=" + q7,	
-			async: false,
-			success: function(data){
-				answers = data.split(";;");
-				console.log(answers);
-			}
-		});
-		
-		var elem1 = document.createElement("img");
-		elem1.src = 'quiz/check.png';
-		var elem2 = document.createElement("img");
-		elem2.src = 'quiz/check.png';
-		var elem3 = document.createElement("img");
-		elem3.src = 'quiz/check.png';
-		var elem4 = document.createElement("img");
-		elem4.src = 'quiz/check.png';
-		var elem5 = document.createElement("img");
-		elem5.src = 'quiz/check.png';
-		var elem6 = document.createElement("img");
-		elem6.src = 'quiz/check.png';
-		$("#q1A").text(" ");
-		$("#q1B").text(" ");
-		$("#q1C").text(" ");
-		$("#q1D").text(" ");
-		
-		$("#q2A").text(" ");
-		$("#q2B").text(" ");
-		$("#q2C").text(" ");
-		$("#q2D").text(" ");
-		
-		$("#q3A").text(" ");
-		$("#q3B").text(" ");
-		$("#q3C").text(" ");
-		$("#q3D").text(" ");
-		
-		$("#q4A").text(" ");
-		$("#q4B").text(" ");
-		$("#q4C").text(" ");
-		$("#q4D").text(" ");
-		
-		$("#q5A").text(" ");
-		$("#q5B").text(" ");
-		$("#q5C").text(" ");
-		$("#q5D").text(" ");
-		
-		$("#q6A").text(" ");
-		$("#q6B").text(" ");
-		$("#q6C").text(" ");
-		$("#q6D").text(" ");
-		
-		
-		if (answers[0]=="CorrectA")
-		{ document.getElementById("q1A").appendChild(elem1); }
-		if (answers[0]=="CorrectB")
-		{ document.getElementById("q1B").appendChild(elem1); }
-		if (answers[0]=="CorrectC")
-		{ document.getElementById("q1C").appendChild(elem1); }
-		if (answers[0]=="CorrectD")
-		{ document.getElementById("q1D").appendChild(elem1); }
-		
-		if (answers[1]=="CorrectA") { document.getElementById("q2A").appendChild(elem2); }
-		if (answers[1]=="CorrectB") { document.getElementById("q2B").appendChild(elem2); }
-		if (answers[1]=="CorrectC") { document.getElementById("q2C").appendChild(elem2); }
-		if (answers[1]=="CorrectD") { document.getElementById("q2D").appendChild(elem2); }
-		
-		if (answers[2]=="CorrectA") { document.getElementById("q3A").appendChild(elem3); }
-		if (answers[2]=="CorrectB") { document.getElementById("q3B").appendChild(elem3); }
-		if (answers[2]=="CorrectC") { document.getElementById("q3C").appendChild(elem3); }
-		if (answers[2]=="CorrectD") { document.getElementById("q3D").appendChild(elem3); }
-		
-		if (answers[3]=="CorrectA") { document.getElementById("q4A").appendChild(elem4); }
-		if (answers[3]=="CorrectB") { document.getElementById("q4B").appendChild(elem4); }
-		if (answers[3]=="CorrectC") { document.getElementById("q4C").appendChild(elem4); }
-		if (answers[3]=="CorrectD") { document.getElementById("q4D").appendChild(elem4); }
-		
-		if (answers[4]=="CorrectA") { document.getElementById("q5A").appendChild(elem5); }
-		if (answers[4]=="CorrectB") { document.getElementById("q5B").appendChild(elem5); }
-		if (answers[4]=="CorrectC") { document.getElementById("q5C").appendChild(elem5); }
-		if (answers[4]=="CorrectD") { document.getElementById("q5D").appendChild(elem5); }
-		
-		if (answers[5]=="CorrectA") { document.getElementById("q6A").appendChild(elem6); }
-		if (answers[5]=="CorrectB") { document.getElementById("q6B").appendChild(elem6); }
-		if (answers[5]=="CorrectC") { document.getElementById("q6C").appendChild(elem6); }
-		if (answers[5]=="CorrectD") { document.getElementById("q6D").appendChild(elem6); }
-        
-        document.getElementById("info").innerHTML = "<div class=welcome>Results have been submitted. Click <a href=vidlessonsummary.php>here</a> to check other quizzes.</div>";
-	}
-	
+// =================== Utilities ==============================================
+async function fetchText(url) {
+  const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.text()).replace(/^\uFEFF/, '').trim();
+}
+function reexecuteScripts(container) {
+  const scripts = Array.from(container.querySelectorAll('script'));
+  for (const old of scripts) {
+    const s = document.createElement('script');
+    if (old.src) { s.src = old.src; s.async = false; } else { s.textContent = old.textContent; }
+    if (old.type) s.type = old.type;
+    old.replaceWith(s);
+  }
+}
 
-						
-	</script>
-						
-	</div>
+// =================== Menu & Course header (w3 include) ======================
+(async function initHeader() {
+  try {
+    const courseTxt = await fetchText("php/getcourse.php");
+    const el = document.getElementById('txtCourse');
+    if (el) el.innerHTML = courseTxt;
+  } catch (e) { console.warn("getcourse failed", e); }
 
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="js/jquery-1.11.3.min.js"></script>
-    <script src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/quizforces.js"></script>
-    <script>w3.includeHTML();</script>
+  try {
+    const accounttype = (await fetchText("php/getaccounttype.php")).trim();
+    const view = accounttype === "Teacher" ? "navbarteacher.html"
+               : accounttype === "TA"      ? "navbarta.html"
+               :                             "navbarcss.html";
 
-    
-	
+    const menubar = document.getElementById('menubar');
+    if (!menubar) return;
+
+    menubar.innerHTML = `<div w3-include-html="${view}?v=1.1"></div>`;
+
+    if (window.w3 && typeof w3.includeHTML === "function") {
+      w3.includeHTML(function () {
+        reexecuteScripts(menubar);
+        if (window.initNavbar) {
+          try { window.initNavbar(); } catch (e) { console.warn('initNavbar failed', e); }
+        }
+      });
+    } else {
+      console.error("w3.includeHTML not available; ensure js/w3.js is loaded before this script.");
+    }
+  } catch (e) {
+    console.error("menu load failed:", e);
+    const menubar = document.getElementById("menubar");
+    if (menubar) menubar.innerHTML = "<div style='color:darkred;'>Menu failed to load.</div>";
+  }
+})();
+
+// =================== Video (frame readout + cue buttons) ====================
+(function initVideo() {
+  if (typeof VideoFrame === "function") {
+    const $currentFrame = $('#currentFrame');
+    try {
+      VideoFrame({
+        id: 'video',
+        frameRate: 10,
+        callback: frame => $currentFrame.length && $currentFrame.html(frame)
+      });
+    } catch (e) { console.warn("VideoFrame init failed:", e); }
+  }
+  const videoEl = document.getElementById('video');
+  if (videoEl) {
+    VIDEO_CUES.forEach(({btnId, time}) => {
+      const btn = document.getElementById(btnId);
+      if (btn) btn.addEventListener('click', () => { videoEl.currentTime = time; videoEl.pause(); });
+    });
+  }
+})();
+
+// =================== Discover MC questions dynamically ======================
+// Returns [{index: 1, letters: ["A","B","C","D"]}, ...] in DOM order
+function getMcQuestionGroups() {
+  const radios = Array.from(document.querySelectorAll('input[type="radio"][name^="question-"][name$="-answers"]'));
+  const byIndex = new Map();
+  for (const r of radios) {
+    const name = r.getAttribute('name'); // e.g. question-3-answers
+    const m = name.match(/^question-(\d+)-answers$/);
+    if (!m) continue;
+    const idx = Number(m[1]);
+    const id = r.id || "";               // e.g. question-3-answers-C
+    const letter = (id.split('-').pop() || "").toUpperCase();
+    if (!byIndex.has(idx)) byIndex.set(idx, new Set());
+    if (letter) byIndex.get(idx).add(letter);
+  }
+  return Array.from(byIndex.entries())
+    .sort((a,b) => a[0]-b[0])
+    .map(([index, set]) => ({ index, letters: Array.from(set).sort() }));
+}
+
+// =================== Tick-mark rendering ====================================
+function renderChecks(correctTags) {
+  const groups = getMcQuestionGroups();
+
+  // Clear all tick hosts
+  for (const g of groups) {
+    for (const L of g.letters) {
+      const span = document.getElementById(`q${g.index}${L}`);
+      if (span) span.innerHTML = "";
+    }
+  }
+
+  // Draw ticks aligned with groups
+  const N = Math.min(groups.length, correctTags.length);
+  for (let i = 0; i < N; i++) {
+    const tag = (correctTags[i] || "").trim(); // "CorrectA"
+    if (!tag.startsWith("Correct")) continue;
+    const letter = tag.slice("Correct".length);
+    const span = document.getElementById(`q${groups[i].index}${letter}`);
+    if (span) {
+      const img = document.createElement("img");
+      img.src = "quiz/check.png";
+      img.alt = "Correct";
+      span.appendChild(img);
+    }
+  }
+}
+
+// Convert LETTERS to Correct/Wrong tags using ANSWER_KEY_MAP.
+// If a key for a question index is missing, we return "" (skip) instead of WrongX.
+function toCorrectTagsFromLetters(letterArray) {
+  const groups = getMcQuestionGroups();
+  const N = Math.min(groups.length, letterArray.length);
+  const out = [];
+  for (let i = 0; i < N; i++) {
+    const idx = groups[i].index;
+    const chosen = (letterArray[i] || "").toUpperCase();
+    const key = (ANSWER_KEY_MAP[idx] || "").toUpperCase();
+    if (!chosen) { out.push(""); continue; }
+    if (!key)    { out.push(""); continue; } // no key -> skip marking
+    out.push(chosen === key ? ("Correct" + chosen) : ("Wrong" + chosen));
+  }
+  return out;
+}
+
+// =================== Previous results: show ticks on load ===================
+(async function fetchPreviousResults() {
+  try {
+    const raw = await fetchText(`${CHECK_URL}?_=${Date.now()}`);
+    let parts = raw.split(";;").map(s => s.trim()).filter(s => s !== "");
+    if (!parts.length) throw new Error("Empty response");
+
+    const groups = getMcQuestionGroups();
+    const timestamp = parts[parts.length - 1];
+    const answersPart = parts.slice(0, Math.min(groups.length, parts.length - 1));
+
+    // Determine whether we received letters or "CorrectX" tags
+    const isTags = !!(answersPart[0] && answersPart[0].startsWith("Correct"));
+    const correctTags = isTags ? answersPart : toCorrectTagsFromLetters(answersPart);
+
+    renderChecks(correctTags);
+
+    const info = document.getElementById('info');
+    if (info) {
+      if (timestamp && timestamp.length > 2) {
+        info.innerHTML = `<div class='welcome'>You completed this quiz on ${timestamp}. ` +
+                         `Check other <a href="vidlessonsummary.php">quizzes</a></div>`;
+      } else {
+        info.innerHTML = `<div class='welcome'>You have not completed this Video Quiz yet. ` +
+                         `Check other <a href="vidlessonsummary.php">quizzes</a></div>`;
+      }
+    }
+  } catch (err) {
+    console.error('Previous-results error:', err);
+    const info = document.getElementById('info');
+    if (info) {
+      info.innerHTML = `<div class='welcome'>Unable to check previous attempts just now. ` +
+                       `You can still complete and submit the quiz.</div>`;
+    }
+  }
+})();
+
+// =================== Grading ===============================================
+async function checkOnline() {
+  try {
+    const txt = await fetchText("php/checkonline.php");
+    // Your heuristic: short response => logged in; long HTML => not logged in
+    return txt.length <= 100;
+  } catch { return false; }
+}
+
+async function gradeQuiz() {
+  if (!(await checkOnline())) {
+    const info = document.getElementById("info");
+    if (info) {
+      info.innerHTML = "<div class='welcome'><span style='color:darkred;'>Results were not submitted because you are not logged in. " +
+                       "Open a new tab, log in to the book again and retry submission.</span></div>";
+    }
+    return;
+  }
+
+  const groups = getMcQuestionGroups();
+
+  // Build q1..qN from discovered groups (by actual question index)
+  const params = new URLSearchParams();
+  for (const g of groups) {
+    const picked = g.letters.find(L => {
+      const el = document.getElementById(`question-${g.index}-answers-${L}`);
+      return el && el.checked;
+    }) || "O";
+    params.set(`q${g.index}`, picked);
+  }
+
+  // Text answer (q7) if present
+  const ta = document.getElementById("question-7-answers-A");
+  if (ta) params.set("q7", ta.value || "");
+
+  try {
+    const data = await fetchText(`${GRADE_URL_BASE}?${params.toString()}`);
+    const parts = data.split(";;").map(s => s.trim());
+    const isTags = !!(parts[0] && parts[0].startsWith("Correct"));
+    const correctTags = isTags ? parts.slice(0, groups.length)
+                               : toCorrectTagsFromLetters(parts.slice(0, groups.length));
+
+    renderChecks(correctTags);
+
+    const info = document.getElementById("info");
+    if (info) {
+      info.innerHTML = "<div class='welcome'>Results have been submitted. " +
+                       "Click <a href='vidlessonsummary.php'>here</a> to check other quizzes.</div>";
+    }
+  } catch (err) {
+    console.error("grading failed:", err);
+    const info = document.getElementById("info");
+    if (info) {
+      info.innerHTML = "<div class='welcome'><span style='color:darkred;'>There was a problem submitting your results. " +
+                       "Please try again.</span></div>";
+    }
+  }
+}
+
+// Hook up submit button
+document.getElementById('submitbutton')?.addEventListener('click', gradeQuiz);
 </script>
 
-<script>
- $.ajax({
-		type: "GET",
-		url: "php/getcourse.php",
-		success: function(data){
-			document.getElementById('txtCourse').innerHTML = data;
-			return;
-		}
-	});
-</script>
-<script>
-            var accounttype = "";
-            $.ajax({
-                type: "GET",
-                url: "php/getaccounttype.php",
-                success: function(data){
-                    accounttype = data;
-                    if (accounttype=="Teacher") {
-                        document.getElementById('menubar').innerHTML = "<div w3-include-html='navbarteacher.html?v=1.1'></div>";
-                        w3.includeHTML();
-                    }
-                    else if (accounttype=="TA")
-					{
-						document.getElementById('menubar').innerHTML = "<div w3-include-html='navbarta.html?v=1.1'></div>";
-                        w3.includeHTML();
-					}
-					else
-                    {
-                        document.getElementById('menubar').innerHTML = "<div w3-include-html='navbarcss.html?v=1.1'></div>";
-                        w3.includeHTML();
-                    }
-                    return;
-                }
-            });
-            
-            </script>
+<!-- If your navbar uses Bootstrap or custom JS, include them after jQuery -->
+<script src="js/bootstrap.js"></script>
 </body>
-
 </html>
